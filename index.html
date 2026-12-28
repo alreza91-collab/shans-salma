@@ -1,0 +1,2203 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>گردونه شانس دختر گلم</title>
+
+  <!-- فونت فارسی وزیرمتن از گوگل فونت -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --pink-50: #fff0f6;
+      --pink-100: #ffe3ee;
+      --pink-200: #ffc2dc;
+      --pink-400: #ff6ea8;
+      --pink-500: #f43f8c;
+      --pink-600: #db2777;
+      --purple-100: #f3e8ff;
+      --purple-300: #d8b4fe;
+      --purple-500: #a855f7;
+      --purple-600: #9333ea;
+      --gold-300: #fcd34d;
+      --gold-400: #f59e0b;
+      --rosegold: #e8a598;
+      --text-main: #4a2040;
+      --text-muted: #7c4d6e;
+      --card-bg: rgba(255, 255, 255, 0.88);
+      --shadow-soft: 0 10px 30px rgba(244, 63, 140, 0.14);
+      --shadow-strong: 0 16px 40px rgba(147, 51, 234, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Vazirmatn', 'Tahoma', 'Segoe UI', sans-serif;
+      color: var(--text-main);
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 15% 15%, #ffe0f0 0%, transparent 45%),
+        radial-gradient(circle at 85% 20%, #ebd6ff 0%, transparent 45%),
+        radial-gradient(circle at 50% 85%, #fff0d6 0%, transparent 50%),
+        linear-gradient(160deg, #fff5fa 0%, #f8ecff 55%, #fff7f0 100%);
+      overflow-x: hidden;
+      position: relative;
+      padding-bottom: 36px;
+    }
+
+    /* پس‌زمینه ستاره‌ها و قلب‌های شناور */
+    .floating-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .float-item {
+      position: absolute;
+      opacity: 0.22;
+      animation: floatUp linear infinite;
+      user-select: none;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(105vh) rotate(0deg) scale(0.9);
+        opacity: 0;
+      }
+      15% { opacity: 0.26; }
+      85% { opacity: 0.26; }
+      100% {
+        transform: translateY(-10vh) rotate(360deg) scale(1.1);
+        opacity: 0;
+      }
+    }
+
+    /* کانتینر اصلی */
+    .app-container {
+      position: relative;
+      z-index: 1;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* هدر */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      border: 2px solid rgba(255, 194, 220, 0.7);
+      border-radius: 24px;
+      padding: 12px 18px;
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #ff7eb3, #a855f7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      box-shadow: 0 6px 14px rgba(244, 63, 140, 0.3);
+      flex-shrink: 0;
+    }
+
+    .brand-title h1 {
+      font-size: 1.2rem;
+      font-weight: 900;
+      background: linear-gradient(90deg, #db2777, #9333ea);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.3;
+    }
+
+    .brand-title p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .icon-btn {
+      border: 2px solid #f7cce0;
+      background: #fff;
+      color: var(--text-main);
+      border-radius: 14px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+      box-shadow: 0 3px 10px rgba(244, 63, 140, 0.08);
+    }
+
+    .icon-btn:hover {
+      transform: translateY(-2px);
+      background: #fff5fa;
+      box-shadow: 0 6px 14px rgba(244, 63, 140, 0.16);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* کارت‌های آمار */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .stat-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(10px);
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      border-radius: 20px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-card.pink { border-color: #ffc2dc; }
+    .stat-card.purple { border-color: #e9d5ff; }
+    .stat-card.gold { border-color: #fde68a; }
+    .stat-card.mint { border-color: #bae6fd; }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--text-main);
+    }
+
+    .stat-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .progress-bar-wrap {
+      width: 100%;
+      height: 8px;
+      background: #f3e8ff;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ff6ea8, #f59e0b);
+      border-radius: 999px;
+      transition: width 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* بخش اصلی گردونه */
+    .wheel-section {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      border: 2px solid rgba(255, 194, 220, 0.8);
+      border-radius: 30px;
+      padding: 22px 16px 26px;
+      box-shadow: var(--shadow-strong);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+
+    .wheel-stage {
+      position: relative;
+      width: min(86vw, 430px);
+      height: min(86vw, 430px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 6px auto 18px;
+    }
+
+    /* نشانگر (فلش) بالای گردونه */
+    .wheel-pointer {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      width: 44px;
+      height: 52px;
+      filter: drop-shadow(0 6px 8px rgba(147, 51, 234, 0.35));
+      transform-origin: 50% 10px;
+      transition: transform 0.08s ease;
+    }
+
+    .wheel-pointer.tick {
+      transform: translateX(-50%) rotate(-14deg);
+    }
+
+    #wheelCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border-radius: 50%;
+    }
+
+    /* دکمه چرخش */
+    .spin-controls {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      max-width: 380px;
+    }
+
+    .spin-btn {
+      width: 100%;
+      padding: 15px 28px;
+      border: none;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: #fff;
+      background: linear-gradient(135deg, #ff5fa2 0%, #c026d3 55%, #9333ea 100%);
+      box-shadow: 0 10px 24px rgba(219, 39, 119, 0.38), inset 0 2px 2px rgba(255, 255, 255, 0.4);
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .spin-btn:hover:not(:disabled) {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 14px 28px rgba(219, 39, 119, 0.45);
+    }
+
+    .spin-btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .spin-btn:disabled {
+      background: linear-gradient(135deg, #d8b4fe, #fbcfe8);
+      color: #86597a;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    .end-day-banner {
+      display: none;
+      width: 100%;
+      background: linear-gradient(135deg, #fff0f6, #f3e8ff);
+      border: 2px dashed #f472b6;
+      border-radius: 20px;
+      padding: 14px 16px;
+      text-align: center;
+      font-weight: 800;
+      color: #9d174d;
+      font-size: 0.98rem;
+      line-height: 1.7;
+    }
+
+    .end-day-banner.show {
+      display: block;
+      animation: popIn 0.4s ease;
+    }
+
+    /* راهنمای کوچک زیر گردونه */
+    .wheel-legend {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .legend-pill {
+      background: #fff;
+      border: 1.5px solid #f5d0fe;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    /* مودال‌ها */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(58, 16, 52, 0.55);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+      overflow-y: auto;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .modal-card {
+      background: #fff;
+      border: 3px solid #ffc2dc;
+      border-radius: 28px;
+      width: 100%;
+      max-width: 460px;
+      padding: 22px 20px;
+      box-shadow: 0 24px 60px rgba(74, 32, 64, 0.35);
+      position: relative;
+      animation: popIn 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .modal-emoji {
+      font-size: 3.1rem;
+      display: block;
+      margin-bottom: 4px;
+      animation: bounceSoft 1.6s infinite;
+    }
+
+    .modal-title {
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: var(--text-main);
+    }
+
+    .modal-subtitle {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+      line-height: 1.6;
+    }
+
+    .close-x {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: #fff0f6;
+      color: #db2777;
+      font-size: 1.1rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* استایل چالش ریاضی */
+    .math-display {
+      background: linear-gradient(135deg, #fff5fa, #f5f3ff);
+      border: 2px solid #e9d5ff;
+      border-radius: 20px;
+      padding: 14px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .math-horizontal {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: #7e22ce;
+      direction: ltr;
+      background: #fff;
+      padding: 8px 16px;
+      border-radius: 14px;
+      border: 1.5px solid #e9d5ff;
+    }
+
+    .math-vertical {
+      font-family: 'Vazirmatn', monospace;
+      direction: ltr;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-end;
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: var(--text-main);
+      background: #fff;
+      padding: 8px 18px;
+      border-radius: 14px;
+      border: 1.5px solid #fbcfe8;
+      line-height: 1.3;
+      min-width: 110px;
+    }
+
+    .math-vertical .row-b {
+      border-bottom: 3px solid #db2777;
+      width: 100%;
+      text-align: right;
+      padding-bottom: 2px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .math-vertical .op {
+      color: #db2777;
+    }
+
+    .math-input-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .pretty-input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 2px solid #f472b6;
+      border-radius: 16px;
+      font-family: inherit;
+      font-size: 1.15rem;
+      font-weight: 800;
+      text-align: center;
+      color: var(--text-main);
+      outline: none;
+      background: #fff;
+    }
+
+    .pretty-input:focus {
+      border-color: #9333ea;
+      box-shadow: 0 0 0 4px rgba(168, 85, 247, 0.16);
+    }
+
+    .math-feedback {
+      min-height: 26px;
+      text-align: center;
+      font-size: 0.9rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .math-feedback.error { color: #e11d48; }
+    .math-feedback.success { color: #059669; }
+
+    /* تخته چرک‌نویس */
+    .scratch-toggle {
+      width: 100%;
+      background: #fdf4ff;
+      border: 1.5px dashed #c084fc;
+      color: #7e22ce;
+      border-radius: 14px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+
+    .scratch-box {
+      display: none;
+      border: 2px solid #e9d5ff;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #fffdf9;
+      margin-bottom: 12px;
+    }
+
+    .scratch-box.open { display: block; }
+
+    .scratch-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 10px;
+      background: #faf5ff;
+      border-bottom: 1px solid #e9d5ff;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    #scratchCanvas {
+      width: 100%;
+      height: 170px;
+      display: block;
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    /* دکمه‌های اصلی مودال */
+    .btn-primary {
+      width: 100%;
+      padding: 13px 18px;
+      border: none;
+      border-radius: 16px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 900;
+      color: #fff;
+      background: linear-gradient(135deg, #ff5fa2, #a855f7);
+      box-shadow: 0 8px 18px rgba(219, 39, 119, 0.28);
+      cursor: pointer;
+      transition: transform 0.14s ease, opacity 0.14s ease;
+    }
+
+    .btn-primary:hover:not(:disabled) { transform: translateY(-2px); }
+    .btn-primary:active:not(:disabled) { transform: scale(0.97); }
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: #fff0f6;
+      color: #be185d;
+      border: 2px solid #fbcfe8;
+      border-radius: 14px;
+      padding: 9px 14px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-danger {
+      background: #fff1f2;
+      color: #be123c;
+      border: 2px solid #fecdd3;
+      border-radius: 14px;
+      padding: 9px 14px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* تایمر دایره‌ای بارفیکس */
+    .timer-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 10px 0 14px;
+    }
+
+    .timer-ring-box {
+      position: relative;
+      width: 156px;
+      height: 156px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+
+    .timer-svg {
+      width: 156px;
+      height: 156px;
+      transform: rotate(-90deg);
+    }
+
+    .timer-bg {
+      fill: none;
+      stroke: #fce7f3;
+      stroke-width: 12;
+    }
+
+    .timer-progress {
+      fill: none;
+      stroke: url(#timerGrad);
+      stroke-width: 12;
+      stroke-linecap: round;
+      stroke-dasharray: 427.26;
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset 0.25s linear;
+    }
+
+    .timer-number {
+      position: absolute;
+      font-size: 2.4rem;
+      font-weight: 900;
+      color: #db2777;
+    }
+
+    .motivation-text {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #9333ea;
+      min-height: 28px;
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    .confirm-box {
+      display: none;
+      background: #f0fdf4;
+      border: 2px solid #86efac;
+      border-radius: 18px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      width: 100%;
+    }
+
+    .confirm-box.show {
+      display: block;
+      animation: popIn 0.3s ease;
+    }
+
+    .check-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #166534;
+      cursor: pointer;
+      margin-bottom: 12px;
+    }
+
+    .check-label input {
+      width: 22px;
+      height: 22px;
+      accent-color: #16a34a;
+      cursor: pointer;
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-decoration: underline;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    /* مودال بوس مهربونی */
+    .kiss-card {
+      background: linear-gradient(135deg, #fff0f6, #fce7f3, #f3e8ff);
+      border: 2px solid #f9a8d4;
+      border-radius: 22px;
+      padding: 18px;
+      text-align: center;
+      margin: 12px 0 16px;
+    }
+
+    .kiss-target {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: #be185d;
+      margin-bottom: 6px;
+    }
+
+    /* مودال جایزه نقدی */
+    .prize-amount-box {
+      background: linear-gradient(135deg, #fffbeb, #fef3c7);
+      border: 2px solid #fcd34d;
+      border-radius: 22px;
+      padding: 18px;
+      text-align: center;
+      margin: 12px 0 16px;
+    }
+
+    .prize-amount {
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: #b45309;
+    }
+
+    /* دفترچه امروز */
+    .diary-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 55vh;
+      overflow-y: auto;
+      padding-left: 4px;
+    }
+
+    .diary-item {
+      background: #fff5fa;
+      border: 1.5px solid #fbcfe8;
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.86rem;
+    }
+
+    .diary-time {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      font-weight: 700;
+    }
+
+    /* پنل والدین */
+    .parent-section {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .parent-row {
+      background: #faf5ff;
+      border: 1.5px solid #e9d5ff;
+      border-radius: 16px;
+      padding: 12px;
+    }
+
+    .parent-row label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .inline-confirm {
+      display: none;
+      margin-top: 8px;
+      padding: 8px;
+      background: #fff;
+      border-radius: 12px;
+      border: 1.5px dashed #f43f5e;
+      font-size: 0.82rem;
+      text-align: center;
+    }
+
+    .inline-confirm.show { display: block; }
+
+    /* پیامک اطلاع‌رسانی (Toast) */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: #4a2040;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+      z-index: 200;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      pointer-events: none;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* بوم کاغذرنگی */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 150;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.86); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes bounceSoft {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+  </style>
+</head>
+<body>
+  <!-- پس‌زمینه شناور -->
+  <div class="floating-bg" id="floatingBg"></div>
+
+  <!-- بوم کاغذرنگی جشن -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <div class="app-container">
+    <!-- هدر -->
+    <header class="header">
+      <div class="brand">
+        <div class="brand-avatar">👑</div>
+        <div class="brand-title">
+          <h1>گردونه شانس <span id="girlNameDisplay">دختر گلم</span></h1>
+          <p id="todayDateDisplay">امروز روز درخشش توئه ✨</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="soundToggleBtn" title="قطع و وصل صدا">
+          <span id="soundIcon">🔊</span>
+          <span>صدا</span>
+        </button>
+        <button class="icon-btn" id="diaryBtn">
+          <span>📖</span>
+          <span>دفترچه امروز</span>
+        </button>
+        <button class="icon-btn" id="parentBtn">
+          <span>⚙️</span>
+          <span>پنل والدین</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- کارت‌های آمار -->
+    <section class="stats-grid">
+      <div class="stat-card pink">
+        <div class="stat-label">🎡 چرخش باقی‌مانده</div>
+        <div class="stat-value" id="spinsStat">۱۵ از ۱۵</div>
+        <div class="stat-sub">سهمیه امروزت</div>
+      </div>
+
+      <div class="stat-card gold">
+        <div class="stat-label">🪙 جایزه امروز</div>
+        <div class="stat-value" id="todayMoneyStat">۰ تومان</div>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" id="moneyProgressFill"></div>
+        </div>
+        <div class="stat-sub" id="todayMoneySub">سقف روزانه: ۶۰,۰۰۰ تومان</div>
+      </div>
+
+      <div class="stat-card purple">
+        <div class="stat-label">🐷 قلک کل</div>
+        <div class="stat-value" id="piggyStat">۰ تومان</div>
+        <div class="stat-sub">پس‌انداز قهرمان</div>
+      </div>
+
+      <div class="stat-card mint">
+        <div class="stat-label">⭐ چالش‌های امروز</div>
+        <div class="stat-value" id="challengesStat">🧮 ۰ | 💪 ۰</div>
+        <div class="stat-sub">ریاضی و بارفیکس</div>
+      </div>
+    </section>
+
+    <!-- بخش اصلی گردونه -->
+    <main class="wheel-section">
+      <div class="wheel-stage">
+        <!-- فلش بالای گردونه -->
+        <svg class="wheel-pointer" id="wheelPointer" viewBox="0 0 44 52" aria-hidden="true">
+          <defs>
+            <linearGradient id="ptrGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ff4d94" />
+              <stop offset="100%" stop-color="#9333ea" />
+            </linearGradient>
+          </defs>
+          <path d="M22 50 L6 18 C2 10 8 2 17 2 L27 2 C36 2 42 10 38 18 Z" fill="url(#ptrGrad)" stroke="#ffffff" stroke-width="3" />
+          <circle cx="22" cy="14" r="5" fill="#fde68a" />
+        </svg>
+
+        <canvas id="wheelCanvas"></canvas>
+      </div>
+
+      <div class="spin-controls">
+        <button class="spin-btn" id="spinBtn">
+          <span>✨ بچرخون گردونه رو! ✨</span>
+        </button>
+
+        <div class="end-day-banner" id="endDayBanner">
+          آفرین قهرمان! ۱۵ چرخش امروزت تموم شد، فردا دوباره برگرد 🌟💖
+        </div>
+      </div>
+
+      <div class="wheel-legend">
+        <span class="legend-pill">🧮 ضرب ۳×۲ و ۳×۳</span>
+        <span class="legend-pill">💪 ۳۰ ثانیه بارفیکس</span>
+        <span class="legend-pill">🪙 ۱۰ تا ۳۰ هزار تومان</span>
+        <span class="legend-pill">💖 بوس مهربونی (نادر)</span>
+      </div>
+    </main>
+  </div>
+
+  <!-- مودال چالش ریاضی -->
+  <div class="modal-overlay" id="mathModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <span class="modal-emoji">🧮</span>
+        <h2 class="modal-title">چالش ریاضی باهوش‌ها!</h2>
+        <p class="modal-subtitle">این ضرب رو با دقت حل کن و جوابش رو بنویس:</p>
+      </div>
+
+      <div class="math-display">
+        <div class="math-horizontal" id="mathHorizontal">۳۴۸ × ۲۷ = ؟</div>
+        <div class="math-vertical" id="mathVertical">
+          <div id="mathTop">۳۴۸</div>
+          <div class="row-b"><span class="op">×</span><span id="mathBottom">۲۷</span></div>
+        </div>
+      </div>
+
+      <button type="button" class="scratch-toggle" id="scratchToggleBtn">✏️ باز کردن تخته چرک‌نویس برای حل ضرب</button>
+
+      <div class="scratch-box" id="scratchBox">
+        <div class="scratch-toolbar">
+          <span>با انگشت یا موس اینجا بنویس:</span>
+          <button type="button" class="btn-secondary" style="padding: 4px 10px; font-size: 0.75rem;" id="clearScratchBtn">پاک کردن 🧹</button>
+        </div>
+        <canvas id="scratchCanvas"></canvas>
+      </div>
+
+      <div class="math-input-row">
+        <input type="text" inputmode="numeric" class="pretty-input" id="mathAnswerInput" placeholder="جواب را اینجا بنویس..." autocomplete="off" />
+      </div>
+
+      <div class="math-feedback" id="mathFeedback"></div>
+
+      <button type="button" class="btn-primary" id="mathSubmitBtn">بررسی جواب ✨</button>
+    </div>
+  </div>
+
+  <!-- مودال چالش ۳۰ ثانیه بارفیکس -->
+  <div class="modal-overlay" id="pullupModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <span class="modal-emoji">💪</span>
+        <h2 class="modal-title">چالش ۳۰ ثانیه بارفیکس!</h2>
+        <p class="modal-subtitle">تایمر رو بزن و ۳۰ ثانیه پرقدرت بارفیکس برو قهرمان!</p>
+      </div>
+
+      <div class="timer-wrap">
+        <div class="timer-ring-box">
+          <svg class="timer-svg" viewBox="0 0 156 156">
+            <defs>
+              <linearGradient id="timerGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ff5fa2" />
+                <stop offset="100%" stop-color="#a855f7" />
+              </linearGradient>
+            </defs>
+            <circle class="timer-bg" cx="78" cy="78" r="68"></circle>
+            <circle class="timer-progress" id="timerProgress" cx="78" cy="78" r="68"></circle>
+          </svg>
+          <div class="timer-number" id="timerNumber">۳۰</div>
+        </div>
+
+        <div class="motivation-text" id="motivationText">آماده‌ای قهرمان؟ بزن بریم! 🌟</div>
+
+        <button type="button" class="btn-primary" id="startTimerBtn">شروع تایمر ۳۰ ثانیه ⏱️</button>
+
+        <div class="confirm-box" id="pullupConfirmBox">
+          <label class="check-label">
+            <input type="checkbox" id="pullupPromiseCheck" />
+            <span>قول میدم ۳۰ ثانیه بارفیکس رو کامل رفتم!</span>
+          </label>
+          <button type="button" class="btn-primary" id="pullupDoneBtn" disabled>تایید! بارفیکس رو رفتم ✅</button>
+        </div>
+
+        <button type="button" class="link-btn" id="manualPullupBtn">بارفیکس رو بدون تایمر رفتم</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- مودال چالش نادر بوس مهربونی -->
+  <div class="modal-overlay" id="kissModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <span class="modal-emoji">💖</span>
+        <h2 class="modal-title">چالش خیلی خاص و نادر!</h2>
+        <p class="modal-subtitle">چه شانس قشنگی! الان وقت پخش کردن مهربونیه:</p>
+      </div>
+
+      <div class="kiss-card">
+        <div class="kiss-target" id="kissTargetText">بوس کردن مامان مهربون 🌷</div>
+        <p style="font-size: 0.85rem; color: var(--text-muted);">برو محکم بغلش کن و یه بوس خوشگل بهش بده 💕</p>
+      </div>
+
+      <button type="button" class="btn-primary" id="kissDoneBtn">بوسش کردم! 💖</button>
+    </div>
+  </div>
+
+  <!-- مودال جایزه نقدی -->
+  <div class="modal-overlay" id="moneyModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <span class="modal-emoji" id="moneyEmoji">🪙</span>
+        <h2 class="modal-title">هورااا! برنده شدی 🎉</h2>
+        <p class="modal-subtitle">این جایزه قشنگ مستقیم رفت توی قلکت!</p>
+      </div>
+
+      <div class="prize-amount-box">
+        <div class="prize-amount" id="moneyAmountText">۱۰,۰۰۰ تومان</div>
+        <div style="font-size: 0.85rem; color: #92400e; margin-top: 4px; font-weight: 700;">نوش جانت دختر گلم ✨</div>
+      </div>
+
+      <button type="button" class="btn-primary" id="moneyDoneBtn">ایول! بریم بعدی 🌟</button>
+    </div>
+  </div>
+
+  <!-- مودال دفترچه امروز -->
+  <div class="modal-overlay" id="diaryModal">
+    <div class="modal-card">
+      <button type="button" class="close-x" id="closeDiaryBtn">✕</button>
+      <div class="modal-header">
+        <span class="modal-emoji" style="font-size: 2.4rem;">📖</span>
+        <h2 class="modal-title">دفترچه افتخارات امروز</h2>
+        <p class="modal-subtitle">کارهای قشنگی که امروز انجام دادی:</p>
+      </div>
+
+      <ul class="diary-list" id="diaryList"></ul>
+    </div>
+  </div>
+
+  <!-- مودال پنل والدین -->
+  <div class="modal-overlay" id="parentModal">
+    <div class="modal-card">
+      <button type="button" class="close-x" id="closeParentBtn">✕</button>
+      <div class="modal-header">
+        <span class="modal-emoji" style="font-size: 2.3rem;">⚙️</span>
+        <h2 class="modal-title">پنل والدین</h2>
+        <p class="modal-subtitle" id="parentSubtitle">رمز ورود والدین را وارد کنید (رمز پیش‌فرض: ۱۲۳۴)</p>
+      </div>
+
+      <!-- بخش ورود رمز -->
+      <div id="parentPinView">
+        <input type="password" inputmode="numeric" class="pretty-input" id="parentPinInput" placeholder="رمز ۴ رقمی..." maxlength="6" />
+        <div class="math-feedback error" id="parentPinError" style="margin-top: 6px;"></div>
+        <button type="button" class="btn-primary" id="parentUnlockBtn">ورود به پنل 🔓</button>
+      </div>
+
+      <!-- بخش تنظیمات پس از ورود -->
+      <div id="parentControlsView" class="parent-section" style="display: none;">
+        <div class="parent-row">
+          <label for="girlNameInput">نام دخترتان:</label>
+          <div style="display: flex; gap: 8px;">
+            <input type="text" class="pretty-input" style="font-size: 0.95rem; padding: 8px 12px;" id="girlNameInput" placeholder="مثلاً سارا جان" />
+            <button type="button" class="btn-secondary" id="saveNameBtn">ذخیره</button>
+          </div>
+        </div>
+
+        <div class="parent-row">
+          <label>مدیریت قلک کل (<span id="parentPiggyPreview">۰ تومان</span>):</label>
+          <button type="button" class="btn-danger" style="width: 100%;" id="askResetPiggyBtn">تسویه و صفر کردن قلک کل 🐷</button>
+          <div class="inline-confirm" id="confirmPiggyBox">
+            <p style="margin-bottom: 8px; font-weight: 700;">مطمئنید موجودی قلک صفر شود؟</p>
+            <div style="display: flex; gap: 8px; justify-content: center;">
+              <button type="button" class="btn-danger" id="confirmPiggyYes">بله، تسویه شد</button>
+              <button type="button" class="btn-secondary" id="confirmPiggyNo">انصراف</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="parent-row">
+          <label>شروع مجدد چرخش‌های امروز:</label>
+          <button type="button" class="btn-secondary" style="width: 100%;" id="askResetDayBtn">ریست کردن ۱۵ چرخش امروز 🔄</button>
+          <div class="inline-confirm" id="confirmDayBox">
+            <p style="margin-bottom: 8px; font-weight: 700;">آمار امروز صفر شود و ۱۵ چرخش دوباره فعال شود؟</p>
+            <div style="display: flex; gap: 8px; justify-content: center;">
+              <button type="button" class="btn-danger" id="confirmDayYes">بله، ریست شود</button>
+              <button type="button" class="btn-secondary" id="confirmDayNo">انصراف</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- پیامک اطلاع‌رسانی -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* ==========================================================================
+       ۱. ابزارهای کمکی (ارقام فارسی، تاریخ روز، صدا با Web Audio API)
+       ========================================================================== */
+    const PERSIAN_DIGITS = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+
+    function toPersianDigits(input) {
+      return String(input).replace(/\d/g, (d) => PERSIAN_DIGITS[Number(d)]);
+    }
+
+    function toEnglishDigits(str) {
+      return String(str)
+        .replace(/[۰-۹]/g, (d) => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)))
+        .replace(/[٠-٩]/g, (d) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))
+        .replace(/[^\d]/g, '');
+    }
+
+    function formatToman(amount) {
+      const formatted = Number(amount).toLocaleString('en-US');
+      return `${toPersianDigits(formatted)} تومان`;
+    }
+
+    function getTodayKey() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function getCurrentTimeFa() {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      return toPersianDigits(`${hh}:${mm}`);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2600);
+    }
+
+    // موتور صوتی سبک بدون فایل خارجی
+    const SoundEngine = {
+      ctx: null,
+      enabled: true,
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      },
+      playTick() {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(760, this.ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(320, this.ctx.currentTime + 0.035);
+        gain.gain.setValueAtTime(0.11, this.ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.04);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start();
+        osc.stop(this.ctx.currentTime + 0.045);
+      },
+      playWin() {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((freq, idx) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          const start = this.ctx.currentTime + idx * 0.09;
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, start);
+          gain.gain.setValueAtTime(0.14, start);
+          gain.gain.exponentialRampToValueAtTime(0.001, start + 0.28);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(start);
+          osc.stop(start + 0.3);
+        });
+      },
+      playBell() {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+        [880, 1174.66].forEach((freq, idx) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          const start = this.ctx.currentTime + idx * 0.14;
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, start);
+          gain.gain.setValueAtTime(0.16, start);
+          gain.gain.exponentialRampToValueAtTime(0.001, start + 0.45);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(start);
+          osc.stop(start + 0.48);
+        });
+      },
+      playSoftError() {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(300, this.ctx.currentTime);
+        osc.frequency.linearRampToValueAtTime(220, this.ctx.currentTime + 0.18);
+        gain.gain.setValueAtTime(0.12, this.ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.2);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start();
+        osc.stop(this.ctx.currentTime + 0.22);
+      }
+    };
+
+    /* ==========================================================================
+       ۲. وضعیت بازی و ذخیره‌سازی در localStorage
+       ========================================================================== */
+    const STORAGE_KEY = 'dokhtar_golam_wheel_v1';
+    const MAX_SPINS_PER_DAY = 15;
+    const MAX_MONEY_PER_DAY = 60000;
+
+    function createFreshDay(dateKey) {
+      return {
+        date: dateKey,
+        spinsRemaining: MAX_SPINS_PER_DAY,
+        moneyToday: 0,
+        mathToday: 0,
+        pullupToday: 0,
+        kissToday: 0,
+        diary: []
+      };
+    }
+
+    function loadState() {
+      const todayKey = getTodayKey();
+      let saved = null;
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) saved = JSON.parse(raw);
+      } catch (e) {
+        saved = null;
+      }
+
+      if (!saved || typeof saved !== 'object') {
+        return {
+          girlName: 'دختر گلم',
+          piggyBank: 0,
+          soundEnabled: true,
+          day: createFreshDay(todayKey)
+        };
+      }
+
+      if (!saved.day || saved.day.date !== todayKey) {
+        saved.day = createFreshDay(todayKey);
+      }
+
+      return {
+        girlName: saved.girlName || 'دختر گلم',
+        piggyBank: Number(saved.piggyBank) || 0,
+        soundEnabled: saved.soundEnabled !== false,
+        day: saved.day
+      };
+    }
+
+    let state = loadState();
+    SoundEngine.enabled = state.soundEnabled;
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // در صورت محدودیت مرورگر، بازی بدون خطا ادامه می‌یابد
+      }
+    }
+
+    /* ==========================================================================
+       ۳. تعریف بخش‌های گردونه (۱۰ بخش: ۹ بخش مساوی + ۱ بخش باریک ۱۶ درجه)
+       ========================================================================== */
+    const KISS_DEG = 16;
+    const NORMAL_DEG = (360 - KISS_DEG) / 9; // 38.222222... درجه
+
+    const SEGMENTS = [
+      { id: 0, type: 'math',   label: 'چالش ریاضی 🧮',      deg: NORMAL_DEG, color: '#f9a8d4', textColor: '#6b1240' },
+      { id: 1, type: 'money',  amount: 10000, label: '۱۰ هزار تومان 🪙', deg: NORMAL_DEG, color: '#fde68a', textColor: '#78350f' },
+      { id: 2, type: 'pullup', label: '۳۰ ثانیه بارفیکس 💪', deg: NORMAL_DEG, color: '#c4b5fd', textColor: '#3b0764' },
+      { id: 3, type: 'kiss',   label: 'بوس مهربونی 💖',     deg: KISS_DEG,   color: '#ff4d94', textColor: '#ffffff' },
+      { id: 4, type: 'math',   label: 'چالش ریاضی 🧮',      deg: NORMAL_DEG, color: '#fbcfe8', textColor: '#6b1240' },
+      { id: 5, type: 'money',  amount: 20000, label: '۲۰ هزار تومان 💎', deg: NORMAL_DEG, color: '#fcd34d', textColor: '#78350f' },
+      { id: 6, type: 'pullup', label: '۳۰ ثانیه بارفیکس 💪', deg: NORMAL_DEG, color: '#ddd6fe', textColor: '#3b0764' },
+      { id: 7, type: 'math',   label: 'چالش ریاضی 🧮',      deg: NORMAL_DEG, color: '#f472b6', textColor: '#ffffff' },
+      { id: 8, type: 'money',  amount: 30000, label: '۳۰ هزار تومان 👑', deg: NORMAL_DEG, color: '#fbbf24', textColor: '#78350f' },
+      { id: 9, type: 'pullup', label: '۳۰ ثانیه بارفیکس 💪', deg: NORMAL_DEG, color: '#a78bfa', textColor: '#ffffff' }
+    ];
+
+    // محاسبه زاویه شروع و پایان هر بخش بر حسب رادیان
+    let accDeg = 0;
+    SEGMENTS.forEach((seg) => {
+      seg.startDeg = accDeg;
+      seg.endDeg = accDeg + seg.deg;
+      seg.startRad = (seg.startDeg * Math.PI) / 180;
+      seg.endRad = (seg.endDeg * Math.PI) / 180;
+      accDeg += seg.deg;
+    });
+
+    /* ==========================================================================
+       ۴. منطق هوشمند انتخاب بخش مقصد (رعایت دقیق سقف ۶۰ هزار و تعادل چالش‌ها)
+       ========================================================================== */
+    function pickSmartSegment() {
+      const d = state.day;
+      const spinsUsed = MAX_SPINS_PER_DAY - d.spinsRemaining;
+      const remAfter = d.spinsRemaining - 1;
+      const unitsWon = d.moneyToday / 10000;
+
+      const mathDeficit = Math.max(0, unitsWon - d.mathToday);
+      const pullupDeficit = Math.max(0, unitsWon - d.pullupToday);
+
+      const pickRandomOfType = (type, amount = null) => {
+        const list = SEGMENTS.filter((s) => s.type === type && (amount === null || s.amount === amount));
+        return list[Math.floor(Math.random() * list.length)];
+      };
+
+      // قانون ۱: چرخش اول روز همیشه ریاضی یا بارفیکس باشد
+      if (spinsUsed === 0) {
+        return pickRandomOfType(Math.random() < 0.5 ? 'math' : 'pullup');
+      }
+
+      // قانون ۲: اگر ریاضی یا بارفیکس از نسبت پول‌های برده‌شده عقب است، پول مجاز نیست
+      if (mathDeficit > 0 || pullupDeficit > 0) {
+        if (mathDeficit > pullupDeficit) return pickRandomOfType('math');
+        if (pullupDeficit > mathDeficit) return pickRandomOfType('pullup');
+        return pickRandomOfType(Math.random() < 0.5 ? 'math' : 'pullup');
+      }
+
+      // بررسی مجاز بودن چالش نادر «بوس مهربونی» (حداکثر ۱ بار در روز و بدون لطمه به چالش‌ها)
+      const kissAllowed = d.kissToday < 1 && remAfter >= (mathDeficit + pullupDeficit);
+      if (kissAllowed && Math.random() < 0.045) {
+        return pickRandomOfType('kiss');
+      }
+
+      // بررسی جوایز نقدی مجاز (سقف ۶۰ هزار تومان + کافی بودن چرخش‌های باقی‌مانده برای جبران چالش‌ها)
+      const eligibleMoneyAmounts = [10000, 20000, 30000].filter((amount) => {
+        if (d.moneyToday + amount > MAX_MONEY_PER_DAY) return false;
+        const u = amount / 10000;
+        const neededMath = Math.max(0, (unitsWon + u) - d.mathToday);
+        const neededPullup = Math.max(0, (unitsWon + u) - d.pullupToday);
+        return remAfter >= neededMath + neededPullup;
+      });
+
+      // وزن‌دهی طبیعی تا در ۱۵ چرخش حدود ۴۰ تا ۶۰ هزار تومان برنده شود
+      if (eligibleMoneyAmounts.length > 0) {
+        // اگر به پایان روز نزدیکیم و هنوز کمتر از ۴۰ هزار تومان برده، شانس پول بیشتر شود
+        let moneyChance = 0.38;
+        if (d.moneyToday < 40000 && d.spinsRemaining <= 7) {
+          moneyChance = 0.58;
+        } else if (d.moneyToday >= 50000) {
+          moneyChance = 0.28;
+        }
+
+        if (Math.random() < moneyChance) {
+          // وزن‌دهی ملایم بین ۱۰، ۲۰ و ۳۰ هزار تومان
+          const weightedPool = [];
+          eligibleMoneyAmounts.forEach((amt) => {
+            const w = amt === 10000 ? 4 : amt === 20000 ? 4 : 2;
+            for (let i = 0; i < w; i++) weightedPool.push(amt);
+          });
+          const chosenAmt = weightedPool[Math.floor(Math.random() * weightedPool.length)];
+          return pickRandomOfType('money', chosenAmt);
+        }
+      }
+
+      // در غیر این صورت، ریاضی یا بارفیکس (با اولویت به آن‌که کمتر انجام شده تا تعادل حفظ شود)
+      if (d.mathToday < d.pullupToday) {
+        return pickRandomOfType(Math.random() < 0.72 ? 'math' : 'pullup');
+      }
+      if (d.pullupToday < d.mathToday) {
+        return pickRandomOfType(Math.random() < 0.72 ? 'pullup' : 'math');
+      }
+      return pickRandomOfType(Math.random() < 0.5 ? 'math' : 'pullup');
+    }
+
+    /* ==========================================================================
+       ۵. رسم گردونه با کیفیت بالا + لامپ‌های چشمک‌زن + انیمیشن چرخش دقیق
+       ========================================================================== */
+    const wheelCanvas = document.getElementById('wheelCanvas');
+    const wCtx = wheelCanvas.getContext('2d');
+    const pointerEl = document.getElementById('wheelPointer');
+
+    let currentRotation = 0; // رادیان
+    let isSpinning = false;
+    let bulbPhase = 0;
+    let lastTickSegmentId = -1;
+
+    function resizeWheelCanvas() {
+      const rect = wheelCanvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      wheelCanvas.width = Math.round(rect.width * dpr);
+      wheelCanvas.height = Math.round(rect.height * dpr);
+      wCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      drawWheel();
+    }
+
+    function getSegmentUnderPointer(rotationRad) {
+      const twoPi = Math.PI * 2;
+      // نشانگر در بالای گردونه (زاویه 3π/2 یا -π/2) قرار دارد
+      const pointerAngle = (3 * Math.PI) / 2;
+      const localAngle = ((pointerAngle - rotationRad) % twoPi + twoPi) % twoPi;
+      for (let i = 0; i < SEGMENTS.length; i++) {
+        if (localAngle >= SEGMENTS[i].startRad && localAngle < SEGMENTS[i].endRad) {
+          return SEGMENTS[i];
+        }
+      }
+      return SEGMENTS[0];
+    }
+
+    function drawWheel() {
+      const rect = wheelCanvas.getBoundingClientRect();
+      const size = rect.width;
+      if (!size) return;
+
+      const cx = size / 2;
+      const cy = size / 2;
+      const outerR = size / 2 - 4;
+      const rimWidth = Math.max(14, size * 0.045);
+      const wheelR = outerR - rimWidth;
+
+      wCtx.clearRect(0, 0, size, size);
+
+      // قاب بیرونی رزگلد و صورتی
+      const rimGrad = wCtx.createLinearGradient(0, 0, size, size);
+      rimGrad.addColorStop(0, '#ff85b3');
+      rimGrad.addColorStop(0.5, '#c084fc');
+      rimGrad.addColorStop(1, '#f59e0b');
+      wCtx.beginPath();
+      wCtx.arc(cx, cy, outerR, 0, Math.PI * 2);
+      wCtx.fillStyle = rimGrad;
+      wCtx.fill();
+
+      // حلقه سفید داخلی
+      wCtx.beginPath();
+      wCtx.arc(cx, cy, wheelR + 3, 0, Math.PI * 2);
+      wCtx.fillStyle = '#ffffff';
+      wCtx.fill();
+
+      // رسم بخش‌های گردونه
+      wCtx.save();
+      wCtx.translate(cx, cy);
+      wCtx.rotate(currentRotation);
+
+      SEGMENTS.forEach((seg) => {
+        wCtx.beginPath();
+        wCtx.moveTo(0, 0);
+        wCtx.arc(0, 0, wheelR, seg.startRad, seg.endRad);
+        wCtx.closePath();
+        wCtx.fillStyle = seg.color;
+        wCtx.fill();
+
+        wCtx.lineWidth = 2;
+        wCtx.strokeStyle = '#ffffff';
+        wCtx.stroke();
+
+        // نوشتن متن داخل هر بخش
+        const midRad = (seg.startRad + seg.endRad) / 2;
+        wCtx.save();
+        wCtx.rotate(midRad);
+        wCtx.textAlign = 'right';
+        wCtx.textBaseline = 'middle';
+        wCtx.fillStyle = seg.textColor;
+
+        const baseFont = seg.type === 'kiss' ? Math.max(9.5, size * 0.025) : Math.max(11.5, size * 0.033);
+        wCtx.font = `800 ${baseFont}px Vazirmatn, Tahoma, sans-serif`;
+        wCtx.fillText(seg.label, wheelR - 12, 0);
+        wCtx.restore();
+      });
+
+      wCtx.restore();
+
+      // لامپ‌های چشمک‌زن دور قاب
+      const bulbCount = 20;
+      const bulbRingR = outerR - rimWidth / 2;
+      for (let i = 0; i < bulbCount; i++) {
+        const angle = (i / bulbCount) * Math.PI * 2;
+        const bx = cx + Math.cos(angle) * bulbRingR;
+        const by = cy + Math.sin(angle) * bulbRingR;
+        const isLit = (i + bulbPhase) % 2 === 0;
+
+        wCtx.beginPath();
+        wCtx.arc(bx, by, Math.max(3.5, rimWidth * 0.24), 0, Math.PI * 2);
+        wCtx.fillStyle = isLit ? '#fffbeb' : '#fbcfe8';
+        wCtx.shadowColor = isLit ? '#fde047' : 'transparent';
+        wCtx.shadowBlur = isLit ? 8 : 0;
+        wCtx.fill();
+        wCtx.shadowBlur = 0;
+      }
+
+      // دکمه مرکزی گردونه
+      const centerR = Math.max(24, size * 0.085);
+      const centerGrad = wCtx.createRadialGradient(cx - 4, cy - 4, 2, cx, cy, centerR);
+      centerGrad.addColorStop(0, '#fff');
+      centerGrad.addColorStop(0.7, '#ffe4f0');
+      centerGrad.addColorStop(1, '#f472b6');
+
+      wCtx.beginPath();
+      wCtx.arc(cx, cy, centerR, 0, Math.PI * 2);
+      wCtx.fillStyle = centerGrad;
+      wCtx.fill();
+      wCtx.lineWidth = 3;
+      wCtx.strokeStyle = '#ffffff';
+      wCtx.stroke();
+
+      wCtx.font = `${Math.round(centerR * 0.85)}px serif`;
+      wCtx.textAlign = 'center';
+      wCtx.textBaseline = 'middle';
+      wCtx.fillText('🌟', cx, cy + 1);
+    }
+
+    // چشمک زدن ملایم لامپ‌ها
+    setInterval(() => {
+      bulbPhase = (bulbPhase + 1) % 2;
+      if (!isSpinning) drawWheel();
+    }, 450);
+
+    function spinWheel() {
+      if (isSpinning || state.day.spinsRemaining <= 0) return;
+
+      SoundEngine.init();
+      isSpinning = true;
+      updateUI();
+
+      // انتخاب بخش مقصد با منطق هوشمند
+      const targetSeg = pickSmartSegment();
+
+      // کم کردن یک چرخش از سهمیه امروز
+      state.day.spinsRemaining -= 1;
+      saveState();
+      updateUI();
+
+      // محاسبه دقیق زاویه توقف زیر فلش بالا (3π/2)
+      const twoPi = Math.PI * 2;
+      const margin = 0.22;
+      const randomFrac = margin + Math.random() * (1 - 2 * margin);
+      const targetLocalAngle = targetSeg.startRad + randomFrac * (targetSeg.endRad - targetSeg.startRad);
+      const desiredMod = ((3 * Math.PI) / 2 - targetLocalAngle % twoPi + twoPi) % twoPi;
+
+      const startRot = currentRotation;
+      const currentMod = ((startRot % twoPi) + twoPi) % twoPi;
+      let deltaMod = (desiredMod - currentMod + twoPi) % twoPi;
+      if (deltaMod < 0.2) deltaMod += twoPi;
+
+      const extraSpins = 5 + Math.floor(Math.random() * 2); // ۵ یا ۶ دور کامل
+      const totalDelta = extraSpins * twoPi + deltaMod;
+      const duration = 4400; // میلی‌ثانیه
+      const startTime = performance.now();
+
+      lastTickSegmentId = getSegmentUnderPointer(startRot).id;
+
+      function animate(now) {
+        const elapsed = now - startTime;
+        const t = Math.min(elapsed / duration, 1);
+        // منحنی کاهش سرعت نرم (Ease-out Quart)
+        const eased = 1 - Math.pow(1 - t, 4);
+
+        currentRotation = startRot + totalDelta * eased;
+        drawWheel();
+
+        // پخش صدای تیک‌تیک و حرکت ظریف فلش هنگام عبور از مرز بخش‌ها
+        const under = getSegmentUnderPointer(currentRotation);
+        if (under.id !== lastTickSegmentId) {
+          lastTickSegmentId = under.id;
+          SoundEngine.playTick();
+          pointerEl.classList.add('tick');
+          clearTimeout(window.__ptrTimer);
+          window.__ptrTimer = setTimeout(() => pointerEl.classList.remove('tick'), 65);
+        }
+
+        if (t < 1) {
+          requestAnimationFrame(animate);
+        } else {
+          currentRotation = startRot + totalDelta;
+          drawWheel();
+          isSpinning = false;
+          updateUI();
+          setTimeout(() => handleSpinResult(targetSeg), 350);
+        }
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+    function handleSpinResult(seg) {
+      if (seg.type === 'math') {
+        openMathModal();
+      } else if (seg.type === 'pullup') {
+        openPullupModal();
+      } else if (seg.type === 'kiss') {
+        openKissModal();
+      } else if (seg.type === 'money') {
+        openMoneyModal(seg.amount);
+      }
+    }
+
+    /* ==========================================================================
+       ۶. مودال چالش ریاضی (ضرب ۳×۲ و ۳×۳ + تخته چرک‌نویس)
+       ========================================================================== */
+    let currentMath = { a: 0, b: 0, ans: 0 };
+
+    function openMathModal() {
+      const is3x3 = Math.random() < 0.5;
+      const a = Math.floor(Math.random() * 889) + 111; // 111 تا 999
+      const b = is3x3
+        ? Math.floor(Math.random() * 889) + 111 // 111 تا 999
+        : Math.floor(Math.random() * 88) + 12;  // 12 تا 99
+
+      currentMath = { a, b, ans: a * b };
+
+      document.getElementById('mathHorizontal').textContent = `${toPersianDigits(a)} × ${toPersianDigits(b)} = ؟`;
+      document.getElementById('mathTop').textContent = toPersianDigits(a);
+      document.getElementById('mathBottom').textContent = toPersianDigits(b);
+
+      const input = document.getElementById('mathAnswerInput');
+      input.value = '';
+      const fb = document.getElementById('mathFeedback');
+      fb.textContent = '';
+      fb.className = 'math-feedback';
+
+      document.getElementById('scratchBox').classList.remove('open');
+      document.getElementById('scratchToggleBtn').textContent = '✏️ باز کردن تخته چرک‌نویس برای حل ضرب';
+      clearScratchpad();
+
+      document.getElementById('mathModal').classList.add('open');
+      setTimeout(() => input.focus(), 200);
+    }
+
+    function submitMathAnswer() {
+      const raw = document.getElementById('mathAnswerInput').value.trim();
+      const cleaned = toEnglishDigits(raw);
+      const fb = document.getElementById('mathFeedback');
+
+      if (!cleaned) {
+        fb.textContent = 'اول جواب ضرب رو بنویس عزیزم 🌸';
+        fb.className = 'math-feedback error';
+        return;
+      }
+
+      if (Number(cleaned) === currentMath.ans) {
+        fb.textContent = 'آفرین باهوش! کاملاً درست بود 🎉✨';
+        fb.className = 'math-feedback success';
+        SoundEngine.playWin();
+        launchConfetti();
+
+        state.day.mathToday += 1;
+        state.day.diary.unshift({
+          time: getCurrentTimeFa(),
+          text: `🧮 حل ضرب ${toPersianDigits(currentMath.a)} × ${toPersianDigits(currentMath.b)} = ${toPersianDigits(currentMath.ans)}`
+        });
+        saveState();
+        updateUI();
+
+        setTimeout(() => {
+          document.getElementById('mathModal').classList.remove('open');
+        }, 1100);
+      } else {
+        SoundEngine.playSoftError();
+        fb.textContent = 'نزدیک بودی دختر گلم! یه بار دیگه با دقت حساب کن 💪💖';
+        fb.className = 'math-feedback error';
+      }
+    }
+
+    // تخته چرک‌نویس لمسی و ماوسی
+    const scratchCanvas = document.getElementById('scratchCanvas');
+    const sCtx = scratchCanvas.getContext('2d');
+    let isDrawing = false;
+
+    function initScratchpadSize() {
+      const rect = scratchCanvas.getBoundingClientRect();
+      if (!rect.width) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      scratchCanvas.width = Math.round(rect.width * dpr);
+      scratchCanvas.height = Math.round(rect.height * dpr);
+      sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      sCtx.lineWidth = 3;
+      sCtx.lineCap = 'round';
+      sCtx.lineJoin = 'round';
+      sCtx.strokeStyle = '#7e22ce';
+    }
+
+    function clearScratchpad() {
+      sCtx.clearRect(0, 0, scratchCanvas.width, scratchCanvas.height);
+    }
+
+    function getScratchPos(e) {
+      const rect = scratchCanvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return { x: clientX - rect.left, y: clientY - rect.top };
+    }
+
+    scratchCanvas.addEventListener('mousedown', (e) => {
+      isDrawing = true;
+      const p = getScratchPos(e);
+      sCtx.beginPath();
+      sCtx.moveTo(p.x, p.y);
+    });
+    scratchCanvas.addEventListener('mousemove', (e) => {
+      if (!isDrawing) return;
+      const p = getScratchPos(e);
+      sCtx.lineTo(p.x, p.y);
+      sCtx.stroke();
+    });
+    window.addEventListener('mouseup', () => { isDrawing = false; });
+
+    scratchCanvas.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      isDrawing = true;
+      const p = getScratchPos(e);
+      sCtx.beginPath();
+      sCtx.moveTo(p.x, p.y);
+    }, { passive: false });
+    scratchCanvas.addEventListener('touchmove', (e) => {
+      e.preventDefault();
+      if (!isDrawing) return;
+      const p = getScratchPos(e);
+      sCtx.lineTo(p.x, p.y);
+      sCtx.stroke();
+    }, { passive: false });
+    scratchCanvas.addEventListener('touchend', () => { isDrawing = false; });
+
+    document.getElementById('scratchToggleBtn').addEventListener('click', () => {
+      const box = document.getElementById('scratchBox');
+      const isOpen = box.classList.toggle('open');
+      document.getElementById('scratchToggleBtn').textContent = isOpen
+        ? '🔽 بستن تخته چرک‌نویس'
+        : '✏️ باز کردن تخته چرک‌نویس برای حل ضرب';
+      if (isOpen) setTimeout(initScratchpadSize, 30);
+    });
+    document.getElementById('clearScratchBtn').addEventListener('click', clearScratchpad);
+    document.getElementById('mathSubmitBtn').addEventListener('click', submitMathAnswer);
+    document.getElementById('mathAnswerInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') submitMathAnswer();
+    });
+
+    /* ==========================================================================
+       ۷. مودال چالش ۳۰ ثانیه بارفیکس
+       ========================================================================== */
+    let pullupInterval = null;
+    const RING_CIRCUMFERENCE = 2 * Math.PI * 68; // ~427.26
+    const MOTIVATIONS = [
+      'آفرین قهرمان! ادامه بده 💪',
+      'خیلی قوی هستی دختر گلم! 🌟',
+      'نصفش رفت، عالی داری میری! 🔥',
+      'فقط چند ثانیه دیگه مونده! 💖',
+      'تا آخرش محکم بمون قهرمان! 🏆'
+    ];
+
+    function openPullupModal() {
+      clearInterval(pullupInterval);
+      pullupInterval = null;
+
+      document.getElementById('timerNumber').textContent = toPersianDigits(30);
+      document.getElementById('timerProgress').style.strokeDashoffset = '0';
+      document.getElementById('motivationText').textContent = 'آماده‌ای قهرمان؟ بزن بریم! 🌟';
+
+      const startBtn = document.getElementById('startTimerBtn');
+      startBtn.disabled = false;
+      startBtn.style.display = 'block';
+      startBtn.textContent = 'شروع تایمر ۳۰ ثانیه ⏱️';
+
+      document.getElementById('pullupConfirmBox').classList.remove('show');
+      document.getElementById('pullupPromiseCheck').checked = false;
+      document.getElementById('pullupDoneBtn').disabled = true;
+      document.getElementById('manualPullupBtn').style.display = 'inline-block';
+
+      document.getElementById('pullupModal').classList.add('open');
+    }
+
+    function startPullupTimer() {
+      const startBtn = document.getElementById('startTimerBtn');
+      startBtn.disabled = true;
+      startBtn.textContent = 'در حال شمارش... 💪';
+      document.getElementById('manualPullupBtn').style.display = 'none';
+
+      let remaining = 30;
+      const total = 30;
+      const progressEl = document.getElementById('timerProgress');
+      const numEl = document.getElementById('timerNumber');
+      const motEl = document.getElementById('motivationText');
+
+      motEl.textContent = MOTIVATIONS[0];
+
+      pullupInterval = setInterval(() => {
+        remaining -= 1;
+        numEl.textContent = toPersianDigits(Math.max(0, remaining));
+        const offset = RING_CIRCUMFERENCE * ((total - remaining) / total);
+        progressEl.style.strokeDashoffset = String(offset);
+
+        if (remaining === 22) motEl.textContent = MOTIVATIONS[1];
+        if (remaining === 15) motEl.textContent = MOTIVATIONS[2];
+        if (remaining === 8) motEl.textContent = MOTIVATIONS[3];
+        if (remaining === 3) motEl.textContent = MOTIVATIONS[4];
+
+        if (remaining <= 0) {
+          clearInterval(pullupInterval);
+          pullupInterval = null;
+          SoundEngine.playBell();
+          motEl.textContent = 'تموم شد! عالی بودی قهرمان 🎉💪';
+          startBtn.style.display = 'none';
+          document.getElementById('pullupConfirmBox').classList.add('show');
+        }
+      }, 1000);
+    }
+
+    document.getElementById('startTimerBtn').addEventListener('click', startPullupTimer);
+    document.getElementById('manualPullupBtn').addEventListener('click', () => {
+      clearInterval(pullupInterval);
+      document.getElementById('startTimerBtn').style.display = 'none';
+      document.getElementById('manualPullupBtn').style.display = 'none';
+      document.getElementById('motivationText').textContent = 'عالیه! حالا تیک تایید رو بزن 👇';
+      document.getElementById('pullupConfirmBox').classList.add('show');
+    });
+
+    document.getElementById('pullupPromiseCheck').addEventListener('change', (e) => {
+      document.getElementById('pullupDoneBtn').disabled = !e.target.checked;
+    });
+
+    document.getElementById('pullupDoneBtn').addEventListener('click', () => {
+      SoundEngine.playWin();
+      launchConfetti();
+      state.day.pullupToday += 1;
+      state.day.diary.unshift({
+        time: getCurrentTimeFa(),
+        text: '💪 ۳۰ ثانیه بارفیکس کامل انجام شد!'
+      });
+      saveState();
+      updateUI();
+      document.getElementById('pullupModal').classList.remove('open');
+      showToast('آفرین به این قدرت! بارفیکس ثبت شد 💪✨');
+    });
+
+    /* ==========================================================================
+       ۸. مودال چالش نادر بوس مهربونی
+       ========================================================================== */
+    const KISS_TARGETS = [
+      'بوس کردن آبجی جان 💕',
+      'بوس کردن مامان مهربون 🌷',
+      'بوس کردن بابای قهرمان ⭐'
+    ];
+    let currentKissTarget = '';
+
+    function openKissModal() {
+      currentKissTarget = KISS_TARGETS[Math.floor(Math.random() * KISS_TARGETS.length)];
+      document.getElementById('kissTargetText').textContent = currentKissTarget;
+      SoundEngine.playWin();
+      document.getElementById('kissModal').classList.add('open');
+    }
+
+    document.getElementById('kissDoneBtn').addEventListener('click', () => {
+      launchConfetti();
+      state.day.kissToday += 1;
+      state.day.diary.unshift({
+        time: getCurrentTimeFa(),
+        text: `💖 چالش مهربونی: ${currentKissTarget}`
+      });
+      saveState();
+      updateUI();
+      document.getElementById('kissModal').classList.remove('open');
+      showToast('چه دختر مهربونی! 💖');
+    });
+
+    /* ==========================================================================
+       ۹. مودال جایزه نقدی (۱۰، ۲۰، ۳۰ هزار تومان)
+       ========================================================================== */
+    function openMoneyModal(amount) {
+      state.day.moneyToday += amount;
+      state.piggyBank += amount;
+      state.day.diary.unshift({
+        time: getCurrentTimeFa(),
+        text: `🪙 جایزه نقدی: ${formatToman(amount)}`
+      });
+      saveState();
+      updateUI();
+
+      document.getElementById('moneyEmoji').textContent = amount === 30000 ? '👑' : amount === 20000 ? '💎' : '🪙';
+      document.getElementById('moneyAmountText').textContent = formatToman(amount);
+      SoundEngine.playWin();
+      launchConfetti();
+      document.getElementById('moneyModal').classList.add('open');
+    }
+
+    document.getElementById('moneyDoneBtn').addEventListener('click', () => {
+      document.getElementById('moneyModal').classList.remove('open');
+    });
+
+    /* ==========================================================================
+       ۱۰. دفترچه امروز و پنل والدین
+       ========================================================================== */
+    function openDiaryModal() {
+      const listEl = document.getElementById('diaryList');
+      listEl.innerHTML = '';
+
+      if (!state.day.diary.length) {
+        listEl.innerHTML = '<li class="diary-item" style="justify-content:center; color: var(--text-muted);">هنوز گردونه رو نچرخوندی! اولین چرخش رو بزن ✨</li>';
+      } else {
+        state.day.diary.forEach((item) => {
+          const li = document.createElement('li');
+          li.className = 'diary-item';
+          li.innerHTML = `<span>${item.text}</span><span class="diary-time">${item.time}</span>`;
+          listEl.appendChild(li);
+        });
+      }
+
+      document.getElementById('diaryModal').classList.add('open');
+    }
+
+    document.getElementById('diaryBtn').addEventListener('click', openDiaryModal);
+    document.getElementById('closeDiaryBtn').addEventListener('click', () => {
+      document.getElementById('diaryModal').classList.remove('open');
+    });
+
+    // پنل والدین
+    function openParentModal() {
+      document.getElementById('parentPinInput').value = '';
+      document.getElementById('parentPinError').textContent = '';
+      document.getElementById('parentPinView').style.display = 'block';
+      document.getElementById('parentControlsView').style.display = 'none';
+      document.getElementById('parentSubtitle').textContent = 'رمز ورود والدین را وارد کنید (رمز پیش‌فرض: ۱۲۳۴)';
+      document.getElementById('confirmPiggyBox').classList.remove('show');
+      document.getElementById('confirmDayBox').classList.remove('show');
+      document.getElementById('parentModal').classList.add('open');
+    }
+
+    function unlockParentPanel() {
+      const pin = toEnglishDigits(document.getElementById('parentPinInput').value.trim());
+      if (pin === '1234') {
+        document.getElementById('parentPinView').style.display = 'none';
+        document.getElementById('parentControlsView').style.display = 'flex';
+        document.getElementById('parentSubtitle').textContent = 'تنظیمات بازی و مدیریت قلک';
+        document.getElementById('girlNameInput').value = state.girlName;
+        document.getElementById('parentPiggyPreview').textContent = formatToman(state.piggyBank);
+      } else {
+        document.getElementById('parentPinError').textContent = 'رمز اشتباه است! (رمز پیش‌فرض: ۱۲۳۴)';
+      }
+    }
+
+    document.getElementById('parentBtn').addEventListener('click', openParentModal);
+    document.getElementById('closeParentBtn').addEventListener('click', () => {
+      document.getElementById('parentModal').classList.remove('open');
+    });
+    document.getElementById('parentUnlockBtn').addEventListener('click', unlockParentPanel);
+    document.getElementById('parentPinInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') unlockParentPanel();
+    });
+
+    document.getElementById('saveNameBtn').addEventListener('click', () => {
+      const newName = document.getElementById('girlNameInput').value.trim();
+      if (newName) {
+        state.girlName = newName;
+        saveState();
+        updateUI();
+        showToast('نام با موفقیت ذخیره شد 💖');
+      }
+    });
+
+    document.getElementById('askResetPiggyBtn').addEventListener('click', () => {
+      document.getElementById('confirmPiggyBox').classList.add('show');
+    });
+    document.getElementById('confirmPiggyNo').addEventListener('click', () => {
+      document.getElementById('confirmPiggyBox').classList.remove('show');
+    });
+    document.getElementById('confirmPiggyYes').addEventListener('click', () => {
+      state.piggyBank = 0;
+      saveState();
+      updateUI();
+      document.getElementById('parentPiggyPreview').textContent = formatToman(0);
+      document.getElementById('confirmPiggyBox').classList.remove('show');
+      showToast('قلک کل تسویه و صفر شد ✅');
+    });
+
+    document.getElementById('askResetDayBtn').addEventListener('click', () => {
+      document.getElementById('confirmDayBox').classList.add('show');
+    });
+    document.getElementById('confirmDayNo').addEventListener('click', () => {
+      document.getElementById('confirmDayBox').classList.remove('show');
+    });
+    document.getElementById('confirmDayYes').addEventListener('click', () => {
+      state.day = createFreshDay(getTodayKey());
+      saveState();
+      updateUI();
+      document.getElementById('confirmDayBox').classList.remove('show');
+      showToast('۱۵ چرخش امروز دوباره فعال شد 🔄');
+    });
+
+    /* ==========================================================================
+       ۱۱. به‌روزرسانی رابط کاربری، پس‌زمینه شناور و کاغذرنگی
+       ========================================================================== */
+    function updateUI() {
+      document.getElementById('girlNameDisplay').textContent = state.girlName;
+      document.getElementById('soundIcon').textContent = state.soundEnabled ? '🔊' : '🔇';
+
+      const d = state.day;
+      document.getElementById('spinsStat').textContent = `${toPersianDigits(d.spinsRemaining)} از ${toPersianDigits(MAX_SPINS_PER_DAY)}`;
+      document.getElementById('todayMoneyStat').textContent = formatToman(d.moneyToday);
+      document.getElementById('piggyStat').textContent = formatToman(state.piggyBank);
+      document.getElementById('challengesStat').textContent = `🧮 ${toPersianDigits(d.mathToday)} | 💪 ${toPersianDigits(d.pullupToday)}`;
+
+      const pct = Math.min(100, Math.round((d.moneyToday / MAX_MONEY_PER_DAY) * 100));
+      document.getElementById('moneyProgressFill').style.width = `${pct}%`;
+
+      const spinBtn = document.getElementById('spinBtn');
+      const endBanner = document.getElementById('endDayBanner');
+
+      if (d.spinsRemaining <= 0) {
+        spinBtn.disabled = true;
+        spinBtn.innerHTML = '<span>🌙 چرخش‌های امروز تمام شد</span>';
+        endBanner.classList.add('show');
+      } else {
+        spinBtn.disabled = isSpinning;
+        spinBtn.innerHTML = isSpinning
+          ? '<span>🎡 گردونه در حال چرخشه...</span>'
+          : '<span>✨ بچرخون گردونه رو! ✨</span>';
+        endBanner.classList.remove('show');
+      }
+    }
+
+    document.getElementById('soundToggleBtn').addEventListener('click', () => {
+      state.soundEnabled = !state.soundEnabled;
+      SoundEngine.enabled = state.soundEnabled;
+      saveState();
+      updateUI();
+      showToast(state.soundEnabled ? 'صدا وصل شد 🔊' : 'صدا قطع شد 🔇');
+    });
+
+    document.getElementById('spinBtn').addEventListener('click', spinWheel);
+
+    // ساخت قلب‌ها و ستاره‌های شناور پس‌زمینه
+    function initFloatingDecor() {
+      const bg = document.getElementById('floatingBg');
+      const icons = ['💖', '⭐', '✨', '🌸', '🎀', '💜'];
+      for (let i = 0; i < 18; i++) {
+        const el = document.createElement('div');
+        el.className = 'float-item';
+        el.textContent = icons[i % icons.length];
+        el.style.left = `${Math.random() * 96}%`;
+        el.style.fontSize = `${16 + Math.random() * 18}px`;
+        el.style.animationDuration = `${12 + Math.random() * 14}s`;
+        el.style.animationDelay = `${-Math.random() * 18}s`;
+        bg.appendChild(el);
+      }
+    }
+
+    // افکت کاغذرنگی جشن (Confetti)
+    const confettiCanvas = document.getElementById('confettiCanvas');
+    const cCtx = confettiCanvas.getContext('2d');
+    let confettiParticles = [];
+    let confettiRunning = false;
+
+    function launchConfetti() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+      const colors = ['#ff5fa2', '#a855f7', '#fbbf24', '#34d399', '#60a5fa', '#f472b6'];
+
+      for (let i = 0; i < 85; i++) {
+        confettiParticles.push({
+          x: Math.random() * confettiCanvas.width,
+          y: -10 - Math.random() * 120,
+          w: 7 + Math.random() * 6,
+          h: 10 + Math.random() * 6,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vx: (Math.random() - 0.5) * 4,
+          vy: 3 + Math.random() * 4,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.2
+        });
+      }
+
+      if (!confettiRunning) {
+        confettiRunning = true;
+        requestAnimationFrame(animateConfetti);
+      }
+    }
+
+    function animateConfetti() {
+      cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      confettiParticles.forEach((p) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vrot;
+        cCtx.save();
+        cCtx.translate(p.x, p.y);
+        cCtx.rotate(p.rot);
+        cCtx.fillStyle = p.color;
+        cCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        cCtx.restore();
+      });
+
+      confettiParticles = confettiParticles.filter((p) => p.y < confettiCanvas.height + 30);
+      if (confettiParticles.length > 0) {
+        requestAnimationFrame(animateConfetti);
+      } else {
+        confettiRunning = false;
+        cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      }
+    }
+
+    // راه‌اندازی اولیه
+    window.addEventListener('resize', resizeWheelCanvas);
+    window.addEventListener('load', () => {
+      initFloatingDecor();
+      resizeWheelCanvas();
+      updateUI();
+    });
+  </script>
+</body>
+</html>
