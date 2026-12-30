@@ -1,0 +1,1822 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>گردونه شانس دختر گلم ✨</title>
+
+  <!-- Google Font: Vazirmatn -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            vazir: ['Vazirmatn', 'sans-serif'],
+          },
+          colors: {
+            blush: {
+              50: '#fff5f8',
+              100: '#ffe4ee',
+              200: '#ffc8de',
+              300: '#ff9cc3',
+              400: '#ff66a3',
+              500: '#f43f85',
+            },
+            lavender: {
+              50: '#f8f5ff',
+              100: '#efe7ff',
+              200: '#dfd0ff',
+              300: '#c7abff',
+              400: '#a87dff',
+              500: '#8b5cf6',
+            },
+            gold: {
+              50: '#fffbeb',
+              100: '#fef3c7',
+              200: '#fde68a',
+              300: '#fcd34d',
+              400: '#fbbf24',
+              500: '#f59e0b',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * {
+      font-family: 'Vazirmatn', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: linear-gradient(135deg, #fff5f8 0%, #f8f2ff 50%, #fffbeb 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Soft floating blobs in background */
+    .bg-blob {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(60px);
+      opacity: 0.45;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Wheel container & pointer */
+    .wheel-wrapper {
+      position: relative;
+      width: min(88vw, 370px);
+      height: min(88vw, 370px);
+      margin: 0 auto;
+    }
+
+    .wheel-outer-ring {
+      position: absolute;
+      inset: -10px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #fde68a, #ff9cc3, #c7abff, #fde68a);
+      box-shadow: 0 18px 40px -10px rgba(244, 63, 133, 0.28), inset 0 2px 6px rgba(255, 255, 255, 0.8);
+      padding: 10px;
+    }
+
+    .wheel-canvas {
+      width: 100%;
+      height: 100%;
+      border-radius: 9999px;
+      display: block;
+      background: #fff;
+      box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.08);
+    }
+
+    .wheel-pointer {
+      position: absolute;
+      top: -18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 20;
+      filter: drop-shadow(0 6px 8px rgba(244, 63, 133, 0.35));
+      transition: transform 0.1s ease;
+    }
+
+    .wheel-center-btn {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 68px;
+      height: 68px;
+      border-radius: 9999px;
+      background: linear-gradient(145deg, #ffffff, #fff1f5);
+      border: 4px solid #fbbf24;
+      box-shadow: 0 8px 20px rgba(244, 63, 133, 0.3), inset 0 2px 4px #fff;
+      z-index: 15;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.7rem;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .wheel-center-btn:hover:not(:disabled) {
+      transform: translate(-50%, -50%) scale(1.08);
+    }
+
+    .wheel-center-btn:active:not(:disabled) {
+      transform: translate(-50%, -50%) scale(0.95);
+    }
+
+    .wheel-center-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    /* Main Spin Button */
+    .btn-spin {
+      background: linear-gradient(135deg, #ff66a3 0%, #f43f85 50%, #a855f7 100%);
+      box-shadow: 0 10px 25px -5px rgba(244, 63, 133, 0.48), inset 0 2px 4px rgba(255, 255, 255, 0.4);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn-spin:hover:not(:disabled) {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 14px 30px -5px rgba(244, 63, 133, 0.55);
+    }
+
+    .btn-spin:active:not(:disabled) {
+      transform: translateY(1px) scale(0.98);
+    }
+
+    .btn-spin:disabled {
+      background: linear-gradient(135deg, #d1d5db, #9ca3af);
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    /* Modal animations */
+    @keyframes modalPop {
+      0% { opacity: 0; transform: scale(0.88) translateY(12px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .modal-pop {
+      animation: modalPop 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Sparkle pop for dish cards */
+    @keyframes sparklePop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.08); }
+      100% { transform: scale(1); }
+    }
+
+    .dish-checked {
+      animation: sparklePop 0.35s ease;
+    }
+
+    /* Stacked vertical fraction display */
+    .fraction {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      line-height: 1.15;
+      min-width: 2.2rem;
+    }
+    .fraction .num {
+      padding: 0 0.35rem 0.18rem;
+      border-bottom: 3px solid #374151;
+      width: 100%;
+      text-align: center;
+    }
+    .fraction .den {
+      padding: 0.18rem 0.35rem 0;
+      width: 100%;
+      text-align: center;
+    }
+
+    /* Confetti canvas overlay */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    /* Toast notification */
+    @keyframes toastIn {
+      0% { opacity: 0; transform: translate(-50%, -18px); }
+      100% { opacity: 1; transform: translate(-50%, 0); }
+    }
+    .toast-anim {
+      animation: toastIn 0.3s ease forwards;
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-blush-200">
+
+  <!-- Decorative background blobs -->
+  <div class="bg-blob w-72 h-72 bg-pink-200 top-[-40px] right-[-40px]"></div>
+  <div class="bg-blob w-80 h-80 bg-purple-200 bottom-[-60px] left-[-60px]"></div>
+  <div class="bg-blob w-60 h-60 bg-amber-100 top-1/2 left-1/3"></div>
+
+  <!-- Confetti Canvas -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- Floating Toast Message Box (replaces alert) -->
+  <div id="toastBox" class="hidden fixed top-5 left-1/2 -translate-x-1/2 z-[120] max-w-[92vw] px-5 py-3 rounded-2xl shadow-xl border-2 font-bold text-sm sm:text-base text-center toast-anim"></div>
+
+  <!-- Main App Container -->
+  <div class="relative z-10 max-w-3xl mx-auto px-3 sm:px-5 py-4 sm:py-6 pb-12">
+
+    <!-- 1. HEADER & TOOLBAR -->
+    <header class="bg-white/85 backdrop-blur-md rounded-3xl shadow-md border border-pink-100 p-4 sm:p-5 mb-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <!-- Title & Crown -->
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-amber-300 via-yellow-400 to-amber-500 flex items-center justify-center text-2xl sm:text-3xl shadow-md shrink-0">
+            👑
+          </div>
+          <div>
+            <h1 class="text-xl sm:text-2xl font-black bg-gradient-to-l from-pink-600 via-purple-600 to-amber-500 bg-clip-text text-transparent leading-snug">
+              گردونه شانس <span id="headerName">دختر گلم</span>
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-500 font-medium mt-0.5">
+              امروز روز درخشش توئه ✨
+            </p>
+          </div>
+        </div>
+
+        <!-- Toolbar Buttons -->
+        <div class="flex items-center gap-2 flex-wrap">
+          <button id="btnSoundToggle" onclick="toggleSound()" class="flex items-center gap-1.5 px-3 py-2 rounded-2xl bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 text-xs sm:text-sm font-bold transition active:scale-95">
+            <span id="soundIcon">🔊</span>
+            <span id="soundLabel">صدا</span>
+          </button>
+          <button onclick="openLogModal()" class="flex items-center gap-1.5 px-3 py-2 rounded-2xl bg-purple-50 hover:bg-purple-100 text-purple-700 border border-purple-200 text-xs sm:text-sm font-bold transition active:scale-95">
+            <span>📖</span>
+            <span>دفترچه امروز</span>
+          </button>
+          <button onclick="openParentModal()" class="flex items-center gap-1.5 px-3 py-2 rounded-2xl bg-pink-50 hover:bg-pink-100 text-pink-700 border border-pink-200 text-xs sm:text-sm font-bold transition active:scale-95">
+            <span>⚙️</span>
+            <span>پنل والدین</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. STATS DASHBOARD (4 Crisp Rounded Cards) -->
+    <section class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 mb-5">
+      <!-- Card 1: Remaining Spins -->
+      <div class="bg-white/90 backdrop-blur rounded-3xl p-3.5 shadow-sm border border-pink-100 flex flex-col justify-between">
+        <div class="flex items-center justify-between text-xs text-slate-500 font-bold">
+          <span>چرخش باقی‌مانده</span>
+          <span class="text-base">🎡</span>
+        </div>
+        <div class="mt-2">
+          <div class="text-xl sm:text-2xl font-black text-pink-600">
+            <span id="statSpinsLeft">۱۵</span>
+            <span class="text-xs font-bold text-slate-400">از ۱۵</span>
+          </div>
+          <div class="text-[11px] text-slate-400 font-medium mt-0.5">سهمیه امروزت</div>
+        </div>
+      </div>
+
+      <!-- Card 2: Today's Prize -->
+      <div class="bg-white/90 backdrop-blur rounded-3xl p-3.5 shadow-sm border border-amber-100 flex flex-col justify-between">
+        <div class="flex items-center justify-between text-xs text-slate-500 font-bold">
+          <span>جایزه امروز</span>
+          <span class="text-base">🪙</span>
+        </div>
+        <div class="mt-2">
+          <div class="text-lg sm:text-xl font-black text-amber-600 leading-tight">
+            <span id="statTodayPrize">۰</span>
+            <span class="text-[11px] font-bold">تومان</span>
+          </div>
+          <div class="text-[11px] text-amber-700/80 font-semibold mt-0.5">
+            سقف روزانه: <span id="statDailyCap">۶۰,۰۰۰</span> تومان
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3: Total Piggy Bank -->
+      <div class="bg-white/90 backdrop-blur rounded-3xl p-3.5 shadow-sm border border-emerald-100 flex flex-col justify-between">
+        <div class="flex items-center justify-between text-xs text-slate-500 font-bold">
+          <span>قلک کل</span>
+          <span class="text-base">🐷</span>
+        </div>
+        <div class="mt-2">
+          <div class="text-lg sm:text-xl font-black text-emerald-600 leading-tight">
+            <span id="statPiggyBank">۰</span>
+            <span class="text-[11px] font-bold">تومان</span>
+          </div>
+          <div class="text-[11px] text-slate-400 font-medium mt-0.5">پس‌انداز قهرمان</div>
+        </div>
+      </div>
+
+      <!-- Card 4: Today's Challenges -->
+      <div class="bg-white/90 backdrop-blur rounded-3xl p-3.5 shadow-sm border border-purple-100 flex flex-col justify-between">
+        <div class="flex items-center justify-between text-xs text-slate-500 font-bold">
+          <span>چالش‌های امروز</span>
+          <span class="text-base">⭐</span>
+        </div>
+        <div class="mt-2 grid grid-cols-2 gap-1.5 text-xs font-extrabold">
+          <div class="bg-purple-50 text-purple-700 rounded-xl px-2 py-1 flex items-center justify-between" title="ریاضی">
+            <span>🧮</span><span id="statMathCount">۰</span>
+          </div>
+          <div class="bg-rose-50 text-rose-700 rounded-xl px-2 py-1 flex items-center justify-between" title="بارفیکس">
+            <span>💪</span><span id="statPullupsCount">۰</span>
+          </div>
+          <div class="bg-sky-50 text-sky-700 rounded-xl px-2 py-1 flex items-center justify-between" title="شستن ظرف">
+            <span>🫧</span><span id="statDishesCount">۰</span>
+          </div>
+          <div class="bg-emerald-50 text-emerald-700 rounded-xl px-2 py-1 flex items-center justify-between" title="ارتباط با خدا">
+            <span>🕌</span><span id="statPrayerCount">۰</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SPINNING WHEEL SECTION -->
+    <main class="bg-white/85 backdrop-blur-md rounded-[2rem] shadow-lg border border-pink-100 p-5 sm:p-7 text-center">
+      <!-- Wheel -->
+      <div class="wheel-wrapper my-3">
+        <!-- Top Pointer -->
+        <div id="wheelPointer" class="wheel-pointer">
+          <svg width="38" height="44" viewBox="0 0 38 44" fill="none">
+            <path d="M19 42L4 12C2 8 5 2 10 2H28C33 2 36 8 34 12L19 42Z" fill="#F43F85" stroke="#FFF" stroke-width="3.5"/>
+            <circle cx="19" cy="13" r="4.5" fill="#FDE68A"/>
+          </svg>
+        </div>
+
+        <div class="wheel-outer-ring">
+          <canvas id="wheelCanvas" class="wheel-canvas"></canvas>
+        </div>
+
+        <!-- Center Spin Button -->
+        <button id="centerSpinBtn" onclick="spinWheel()" class="wheel-center-btn" aria-label="چرخاندن گردونه">
+          ✨
+        </button>
+      </div>
+
+      <!-- Main Action Button / Finished Banner -->
+      <div class="mt-6">
+        <button id="mainSpinBtn" onclick="spinWheel()" class="btn-spin w-full sm:w-auto px-8 py-4 rounded-3xl text-white font-black text-lg sm:text-xl tracking-wide">
+          ✨ بچرخون گردونه رو! ✨
+        </button>
+
+        <div id="finishedBanner" class="hidden mt-3 p-4 rounded-3xl bg-gradient-to-r from-pink-100 via-purple-100 to-amber-100 border-2 border-pink-200 text-pink-700 font-extrabold text-sm sm:text-base">
+          آفرین قهرمان! ۱۵ چرخش امروزت تموم شد، فردا دوباره برگرد 🌟💖
+        </div>
+      </div>
+
+      <!-- Legend Badges -->
+      <div class="mt-6 pt-4 border-t border-pink-100 flex flex-wrap items-center justify-center gap-2 text-xs font-bold">
+        <span class="px-3 py-1.5 rounded-2xl bg-purple-50 text-purple-700 border border-purple-200">🧮 ریاضی چهارم</span>
+        <span class="px-3 py-1.5 rounded-2xl bg-amber-50 text-amber-700 border border-amber-200">🪙 جایزه نقدی</span>
+        <span class="px-3 py-1.5 rounded-2xl bg-rose-50 text-rose-700 border border-rose-200">💪 بارفیکس</span>
+        <span class="px-3 py-1.5 rounded-2xl bg-sky-50 text-sky-700 border border-sky-200">🫧 شستن ۳ ظرف</span>
+        <span class="px-3 py-1.5 rounded-2xl bg-emerald-50 text-emerald-700 border border-emerald-200">🕌 ارتباط با خدا</span>
+        <span class="px-3 py-1.5 rounded-2xl bg-pink-50 text-pink-700 border border-pink-200">💖 بوس مهربونی</span>
+      </div>
+    </main>
+  </div>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- MODAL 1: MATH CHALLENGE (NO SCRATCHPAD + 4TH GRADE CH.2 FRACTIONS) -->
+  <div id="mathModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="modal-pop bg-white w-full max-w-md rounded-[2rem] shadow-2xl border-2 border-purple-200 p-5 sm:p-6 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-3">
+        <span id="mathBadge" class="px-3 py-1 rounded-2xl bg-purple-100 text-purple-700 text-xs font-extrabold">🧮 چالش ریاضی</span>
+        <span class="text-xs font-bold text-slate-400">با دقت حل کن قهرمان!</span>
+      </div>
+
+      <h2 id="mathTitle" class="text-lg sm:text-xl font-black text-slate-800 text-center mb-4">
+        سوال ریاضی
+      </h2>
+
+      <!-- Dynamic Question Display Area -->
+      <div id="mathQuestionBox" class="bg-gradient-to-br from-purple-50 to-pink-50 border-2 border-purple-100 rounded-3xl p-4 sm:p-5 mb-4 flex flex-col items-center justify-center">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Dynamic Answer Input Area -->
+      <div id="mathAnswerArea" class="mb-4">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Feedback / Hint Box -->
+      <div id="mathFeedback" class="hidden mb-4 p-3 rounded-2xl text-sm font-bold text-center"></div>
+
+      <!-- Submit Button -->
+      <button id="mathSubmitBtn" onclick="checkMathAnswer()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white font-black text-base shadow-lg transition active:scale-95">
+        بررسی جواب ✅
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL 2: PRAYER CHECK (WITH HIDDEN TIMING BONUS) -->
+  <div id="prayerModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="modal-pop bg-white w-full max-w-md rounded-[2rem] shadow-2xl border-2 border-emerald-200 p-6 text-center">
+      <div class="w-16 h-16 mx-auto rounded-3xl bg-emerald-100 flex items-center justify-center text-4xl mb-3 shadow-inner">
+        🕌
+      </div>
+      <h2 class="text-xl font-black text-emerald-700 mb-2">
+        🕌 ارتباط با خدا ✨
+      </h2>
+      <p id="prayerPromptText" class="text-base sm:text-lg font-bold text-slate-700 mb-6 leading-relaxed">
+        آیا آخرین نمازت رو خوندی؟
+      </p>
+
+      <!-- Initial 2 Buttons -->
+      <div id="prayerInitialBtns" class="flex flex-col gap-3">
+        <button onclick="handlePrayerYes()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white font-black text-base shadow-md transition active:scale-95">
+          بله، خوندم 🌟
+        </button>
+        <button onclick="handlePrayerGoNow()" class="w-full py-3.5 rounded-2xl bg-amber-50 hover:bg-amber-100 text-amber-800 border-2 border-amber-200 font-extrabold text-base transition active:scale-95">
+          هنوز نه، الان میرم بخونم 🕌
+        </button>
+      </div>
+
+      <!-- After clicking "الان میرم بخونم" -->
+      <div id="prayerAfterGoBtn" class="hidden">
+        <button onclick="handlePrayerFinishedNow()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white font-black text-base shadow-md transition active:scale-95">
+          نمازم رو خوندم و برگشتم! ✅
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: WASHING 3 DISHES WITH LOVE -->
+  <div id="dishesModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="modal-pop bg-white w-full max-w-md rounded-[2rem] shadow-2xl border-2 border-sky-200 p-6 text-center">
+      <div class="w-16 h-16 mx-auto rounded-3xl bg-sky-100 flex items-center justify-center text-4xl mb-3 shadow-inner">
+        🫧
+      </div>
+      <h2 class="text-xl font-black text-sky-700 mb-2">
+        🫧 شستن سه عدد ظرف با محبت!
+      </h2>
+      <p class="text-sm sm:text-base font-bold text-slate-600 mb-5 leading-relaxed">
+        سه تا ظرف رو با لبخند و مهربونی بشور تا مامان خوشحال بشه 💕
+      </p>
+
+      <!-- 3 Interactive Dish Cards -->
+      <div class="grid grid-cols-3 gap-2.5 mb-5">
+        <button id="dishBtn0" onclick="toggleDish(0)" class="p-3 rounded-2xl border-2 border-sky-200 bg-sky-50/70 hover:bg-sky-100 flex flex-col items-center gap-1.5 transition active:scale-95">
+          <span class="text-3xl">🍽️</span>
+          <span class="text-xs font-extrabold text-slate-700">ظرف اول</span>
+          <span id="dishCheck0" class="text-sm text-slate-300">⬜</span>
+        </button>
+        <button id="dishBtn1" onclick="toggleDish(1)" class="p-3 rounded-2xl border-2 border-sky-200 bg-sky-50/70 hover:bg-sky-100 flex flex-col items-center gap-1.5 transition active:scale-95">
+          <span class="text-3xl">🥣</span>
+          <span class="text-xs font-extrabold text-slate-700">ظرف دوم</span>
+          <span id="dishCheck1" class="text-sm text-slate-300">⬜</span>
+        </button>
+        <button id="dishBtn2" onclick="toggleDish(2)" class="p-3 rounded-2xl border-2 border-sky-200 bg-sky-50/70 hover:bg-sky-100 flex flex-col items-center gap-1.5 transition active:scale-95">
+          <span class="text-3xl">🥛</span>
+          <span class="text-xs font-extrabold text-slate-700">ظرف سوم</span>
+          <span id="dishCheck2" class="text-sm text-slate-300">⬜</span>
+        </button>
+      </div>
+
+      <button id="dishesCompleteBtn" onclick="completeDishes()" disabled class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-sky-500 to-cyan-500 disabled:from-slate-300 disabled:to-slate-300 text-white font-black text-base shadow-md transition active:scale-95 disabled:cursor-not-allowed">
+        هر ۳ ظرف رو با محبت شستم! ✅
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL 4: PULL-UPS (30 SECOND TIMER) -->
+  <div id="pullupsModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="modal-pop bg-white w-full max-w-md rounded-[2rem] shadow-2xl border-2 border-rose-200 p-6 text-center">
+      <h2 class="text-xl font-black text-rose-600 mb-1">💪 ۳۰ ثانیه بارفیکس قهرمانی!</h2>
+      <p class="text-sm text-slate-500 font-bold mb-4">آماده‌ای قدرتت رو نشون بدی؟</p>
+
+      <!-- Circular SVG Timer -->
+      <div class="relative w-36 h-36 mx-auto mb-5 flex items-center justify-center">
+        <svg class="w-full h-full -rotate-90" viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="52" fill="none" stroke="#ffe4e6" stroke-width="10" />
+          <circle id="pullupProgressCircle" cx="60" cy="60" r="52" fill="none" stroke="#f43f5e" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.73" stroke-dashoffset="0" style="transition: stroke-dashoffset 0.9s linear;" />
+        </svg>
+        <div class="absolute inset-0 flex flex-col items-center justify-center">
+          <span id="pullupTimerText" class="text-3xl font-black text-rose-600">۳۰</span>
+          <span class="text-xs font-bold text-slate-400">ثانیه</span>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-2.5">
+        <button id="btnStartPullupTimer" onclick="startPullupTimer()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-600 hover:to-pink-600 text-white font-black text-base shadow-md transition active:scale-95">
+          شروع تایمر ۳۰ ثانیه ⏱️
+        </button>
+        <button id="btnConfirmPullupTimer" onclick="completePullups(true)" disabled class="hidden w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 disabled:from-slate-300 disabled:to-slate-300 text-white font-black text-base shadow-md transition active:scale-95">
+          تایید! بارفیکس رو رفتم ✅
+        </button>
+        <button onclick="completePullups(false)" class="w-full py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-sm transition active:scale-95">
+          بارفیکس رو بدون تایمر رفتم
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 5: RARE KINDNESS -->
+  <div id="kindnessModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="modal-pop bg-white w-full max-w-md rounded-[2rem] shadow-2xl border-2 border-pink-200 p-6 text-center">
+      <div class="w-16 h-16 mx-auto rounded-3xl bg-pink-100 flex items-center justify-center text-4xl mb-3 animate-bounce">
+        💖
+      </div>
+      <span class="inline-block px-3 py-1 rounded-full bg-pink-100 text-pink-600 text-xs font-black mb-2">✨ چالش خیلی خاص و نادر ✨</span>
+      <h2 class="text-xl font-black text-pink-600 mb-3">بوس مهربونی!</h2>
+      <p id="kindnessDeedText" class="text-base sm:text-lg font-extrabold text-slate-700 bg-pink-50 border border-pink-100 rounded-2xl p-4 mb-5 leading-relaxed">
+        برو یه بوس محکم و مهربون به مامان بده و بگو خیلی دوستش داری 💕
+      </p>
+      <button onclick="completeKindness()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white font-black text-base shadow-lg transition active:scale-95">
+        انجامش دادم! 💖
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL 6: CASH PRIZE -->
+  <div id="cashModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="modal-pop bg-white w-full max-w-md rounded-[2rem] shadow-2xl border-2 border-amber-300 p-6 text-center">
+      <div class="w-20 h-20 mx-auto rounded-3xl bg-gradient-to-br from-amber-200 to-yellow-400 flex items-center justify-center text-5xl mb-3 shadow-md">
+        🪙
+      </div>
+      <h2 class="text-2xl font-black text-amber-600 mb-2">هورااا! برنده شدی 🎉</h2>
+      <div class="my-4 p-4 rounded-3xl bg-amber-50 border-2 border-amber-200">
+        <div class="text-3xl sm:text-4xl font-black text-amber-600">
+          <span id="cashWonAmount">۱۰,۰۰۰</span>
+          <span class="text-lg">تومان</span>
+        </div>
+        <div class="text-xs font-bold text-amber-700/80 mt-1">به قلک قشنگت اضافه شد 🐷✨</div>
+      </div>
+
+      <!-- Special Bonus Message (shown ONLY for the hidden prayer bonus) -->
+      <div id="cashSpecialMsg" class="hidden mb-4 p-3.5 rounded-2xl bg-gradient-to-r from-pink-50 to-purple-50 border-2 border-pink-200 text-pink-700 font-extrabold text-sm leading-relaxed">
+        این ۱۰,۰۰۰ تومان به سقف روزانه‌ات اضافه شد (چون دختر خوبی بودی 💖✨)
+      </div>
+
+      <button onclick="closeCashModal()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-500 hover:to-orange-600 text-white font-black text-base shadow-lg transition active:scale-95">
+        مرسی! بزن بریم بعدی 🌟
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL 7: TODAY'S LOG (دفترچه افتخارات امروز) -->
+  <div id="logModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="modal-pop bg-white w-full max-w-md rounded-[2rem] shadow-2xl border-2 border-purple-200 p-5 sm:p-6 max-h-[85vh] flex flex-col">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-lg sm:text-xl font-black text-purple-700">📖 دفترچه افتخارات امروز</h2>
+        <button onclick="closeLogModal()" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-black flex items-center justify-center">✕</button>
+      </div>
+      <div id="logListContainer" class="flex-1 overflow-y-auto space-y-2.5 pr-1">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 8: PARENT PANEL (پنل والدین) -->
+  <div id="parentModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="modal-pop bg-white w-full max-w-md rounded-[2rem] shadow-2xl border-2 border-pink-200 p-5 sm:p-6 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-lg sm:text-xl font-black text-pink-700">⚙️ پنل والدین</h2>
+        <button onclick="closeParentModal()" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-black flex items-center justify-center">✕</button>
+      </div>
+
+      <!-- PIN Gate -->
+      <div id="parentPinGate">
+        <p class="text-sm font-bold text-slate-600 mb-3">لطفاً رمز پنل والدین را وارد کنید (پیش‌فرض: ۱۲۳۴):</p>
+        <input id="parentPinInput" type="password" inputmode="numeric" placeholder="مثلاً ۱۲۳۴" class="w-full px-4 py-3 rounded-2xl border-2 border-pink-200 focus:border-pink-400 outline-none text-center text-lg font-black tracking-widest mb-3" />
+        <div id="parentPinError" class="hidden text-xs font-bold text-rose-600 text-center mb-3">رمز اشتباه است! دوباره امتحان کنید.</div>
+        <button onclick="verifyParentPin()" class="w-full py-3 rounded-2xl bg-pink-500 hover:bg-pink-600 text-white font-black transition active:scale-95">
+          ورود به پنل 🔓
+        </button>
+      </div>
+
+      <!-- Parent Controls (Unlocked) -->
+      <div id="parentControls" class="hidden space-y-4">
+        <!-- Change Name -->
+        <div class="p-4 rounded-2xl bg-pink-50/70 border border-pink-100">
+          <label class="block text-xs font-extrabold text-pink-700 mb-2">نام دختر گل:</label>
+          <div class="flex gap-2">
+            <input id="parentNameInput" type="text" class="flex-1 px-3 py-2.5 rounded-xl border-2 border-pink-200 focus:border-pink-400 outline-none text-sm font-bold" />
+            <button onclick="saveDaughterName()" class="px-4 py-2.5 rounded-xl bg-pink-500 hover:bg-pink-600 text-white font-black text-sm transition active:scale-95">ذخیره</button>
+          </div>
+        </div>
+
+        <!-- Today's Status Summary -->
+        <div class="p-4 rounded-2xl bg-purple-50/70 border border-purple-100 text-xs sm:text-sm space-y-1.5 font-bold text-slate-700">
+          <div class="text-purple-700 font-black mb-1">📊 وضعیت امروز:</div>
+          <div class="flex justify-between"><span>سقف روزانه فعلی:</span><span id="parentStatCap" class="text-amber-600 font-black">۶۰,۰۰۰ تومان</span></div>
+          <div class="flex justify-between"><span>تعداد بارفیکس امروز:</span><span id="parentStatPullups" class="text-rose-600 font-black">۰ از ۲</span></div>
+          <div class="flex justify-between"><span>تعداد ضرب امروز:</span><span id="parentStatMult" class="text-purple-600 font-black">۰ از ۲</span></div>
+          <div class="flex justify-between"><span>تعداد ارتباط با خدا امروز:</span><span id="parentStatPrayer" class="text-emerald-600 font-black">۰ از ۲</span></div>
+        </div>
+
+        <!-- Settle Piggy Bank (2-step confirmation) -->
+        <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-extrabold text-emerald-800">قلک کل فعلی:</span>
+            <span id="parentPiggyDisplay" class="text-sm font-black text-emerald-700">۰ تومان</span>
+          </div>
+          <button id="btnSettlePiggy" onclick="confirmSettlePiggy()" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm transition active:scale-95">
+            تسویه و صفر کردن قلک کل 💸
+          </button>
+          <div id="settleConfirmBox" class="hidden mt-2 p-2.5 rounded-xl bg-white border border-emerald-300 text-center">
+            <p class="text-xs font-bold text-slate-700 mb-2">مطمئنید قلک کل صفر شود؟</p>
+            <div class="flex gap-2">
+              <button onclick="executeSettlePiggy()" class="flex-1 py-2 rounded-lg bg-emerald-600 text-white text-xs font-black">بله، تسویه شد</button>
+              <button onclick="cancelParentConfirms()" class="flex-1 py-2 rounded-lg bg-slate-200 text-slate-700 text-xs font-bold">انصراف</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Reset Today's Spins (2-step confirmation) -->
+        <div class="p-4 rounded-2xl bg-rose-50/70 border border-rose-200">
+          <button id="btnResetToday" onclick="confirmResetToday()" class="w-full py-2.5 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-black text-sm transition active:scale-95">
+            ریست کردن ۱۵ چرخش امروز 🔄
+          </button>
+          <div id="resetConfirmBox" class="hidden mt-2 p-2.5 rounded-xl bg-white border border-rose-300 text-center">
+            <p class="text-xs font-bold text-slate-700 mb-2">همه آمار و چرخش‌های امروز ریست شوند؟</p>
+            <div class="flex gap-2">
+              <button onclick="executeResetToday()" class="flex-1 py-2 rounded-lg bg-rose-500 text-white text-xs font-black">بله، ریست کن</button>
+              <button onclick="cancelParentConfirms()" class="flex-1 py-2 rounded-lg bg-slate-200 text-slate-700 text-xs font-bold">انصراف</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    /*****************************************************************
+     * 1. UTILITIES: PERSIAN DIGITS, FORMATTING, TOAST, DATE KEY
+     *****************************************************************/
+    const PERSIAN_DIGITS = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+
+    function toPersianDigits(input) {
+      return String(input).replace(/\d/g, d => PERSIAN_DIGITS[Number(d)]);
+    }
+
+    function toEnglishDigits(input) {
+      if (input === null || input === undefined) return '';
+      return String(input)
+        .replace(/[۰-۹]/g, d => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)))
+        .replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))
+        .trim();
+    }
+
+    function formatToman(num) {
+      return toPersianDigits(Number(num || 0).toLocaleString('en-US'));
+    }
+
+    function getTodayDateKey() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function getCurrentTimePersian() {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      return toPersianDigits(`${hh}:${mm}`);
+    }
+
+    let toastTimer = null;
+    function showToast(message, type = 'success') {
+      const box = document.getElementById('toastBox');
+      box.textContent = message;
+      box.className = 'fixed top-5 left-1/2 -translate-x-1/2 z-[120] max-w-[92vw] px-5 py-3 rounded-2xl shadow-xl border-2 font-bold text-sm sm:text-base text-center toast-anim ';
+      if (type === 'success') {
+        box.className += 'bg-emerald-50 border-emerald-300 text-emerald-800';
+      } else if (type === 'warn') {
+        box.className += 'bg-amber-50 border-amber-300 text-amber-800';
+      } else {
+        box.className += 'bg-pink-50 border-pink-300 text-pink-800';
+      }
+      box.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add('hidden');
+      }, 3200);
+    }
+
+    /*****************************************************************
+     * 2. WEB AUDIO API SOUND EFFECTS (NO EXTERNAL URLS)
+     *****************************************************************/
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq, duration = 0.12, type = 'sine', volume = 0.12, delay = 0) {
+      if (!state.soundEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+        gain.gain.setValueAtTime(0.001, ctx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(volume, ctx.currentTime + delay + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + delay);
+        osc.stop(ctx.currentTime + delay + duration + 0.02);
+      } catch (e) {}
+    }
+
+    function playTickSound() {
+      playTone(680, 0.045, 'triangle', 0.09);
+    }
+
+    function playPopSound() {
+      playTone(520, 0.08, 'sine', 0.11);
+      playTone(760, 0.09, 'sine', 0.09, 0.05);
+    }
+
+    function playSuccessChime() {
+      playTone(523.25, 0.14, 'sine', 0.13, 0);
+      playTone(659.25, 0.14, 'sine', 0.13, 0.1);
+      playTone(783.99, 0.22, 'sine', 0.14, 0.2);
+      playTone(1046.5, 0.3, 'triangle', 0.13, 0.32);
+    }
+
+    function playWrongSound() {
+      playTone(260, 0.15, 'sawtooth', 0.06, 0);
+      playTone(210, 0.2, 'sawtooth', 0.06, 0.12);
+    }
+
+    /*****************************************************************
+     * 3. CONFETTI CELEBRATION ENGINE
+     *****************************************************************/
+    const confettiCanvas = document.getElementById('confettiCanvas');
+    const confettiCtx = confettiCanvas.getContext('2d');
+    let confettiParticles = [];
+    let confettiAnimId = null;
+
+    function resizeConfetti() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+
+    function launchConfetti(count = 95) {
+      resizeConfetti();
+      const colors = ['#ff66a3', '#fbbf24', '#a855f7', '#34d399', '#38bdf8', '#fb7185'];
+      for (let i = 0; i < count; i++) {
+        confettiParticles.push({
+          x: Math.random() * confettiCanvas.width,
+          y: -20 - Math.random() * 120,
+          w: 7 + Math.random() * 6,
+          h: 10 + Math.random() * 7,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vx: (Math.random() - 0.5) * 4.5,
+          vy: 2.5 + Math.random() * 4.2,
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.2,
+          life: 1
+        });
+      }
+      if (!confettiAnimId) animateConfetti();
+    }
+
+    function animateConfetti() {
+      confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      confettiParticles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.06;
+        p.rot += p.vRot;
+        confettiCtx.save();
+        confettiCtx.translate(p.x, p.y);
+        confettiCtx.rotate(p.rot);
+        confettiCtx.fillStyle = p.color;
+        confettiCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        confettiCtx.restore();
+      });
+      confettiParticles = confettiParticles.filter(p => p.y < confettiCanvas.height + 30);
+      if (confettiParticles.length > 0) {
+        confettiAnimId = requestAnimationFrame(animateConfetti);
+      } else {
+        confettiAnimId = null;
+      }
+    }
+
+    /*****************************************************************
+     * 4. PERSISTENT STATE MANAGEMENT (localStorage per day)
+     *****************************************************************/
+    const STORAGE_KEY_GLOBAL = 'shans_salma_global_v2';
+    const STORAGE_KEY_DAILY_PREFIX = 'shans_salma_daily_v2_';
+    const MAX_DAILY_SPINS = 15;
+    const BASE_DAILY_CAP = 60000;
+
+    let state = {
+      // Global persistent
+      daughterName: 'دختر گلم',
+      totalPiggyBank: 0,
+      soundEnabled: true,
+
+      // Daily persistent
+      dateKey: getTodayDateKey(),
+      spinsUsed: 0,
+      todayPrize: 0,
+      dailyCap: BASE_DAILY_CAP,
+      todayMath: 0,
+      todayMultiplicationCount: 0,
+      multLimit: 2, // randomly 2 or 3 per day
+      todayPullups: 0,
+      pullupsLimit: 2, // randomly 2 or 3 per day
+      todayDishes: 0,
+      dishesLimit: 1, // randomly 1 or 2 per day
+      todayPrayer: 0,
+      prayerLimit: 2, // strictly max 2 per day
+      todayKindness: 0,
+      pendingPrayerBonus: false, // HIDDEN FLAG for immediate prayer bonus
+      log: []
+    };
+
+    function createFreshDailyData(dateKey) {
+      return {
+        dateKey,
+        spinsUsed: 0,
+        todayPrize: 0,
+        dailyCap: BASE_DAILY_CAP,
+        todayMath: 0,
+        todayMultiplicationCount: 0,
+        multLimit: Math.random() < 0.5 ? 2 : 3,
+        todayPullups: 0,
+        pullupsLimit: Math.random() < 0.5 ? 2 : 3,
+        todayDishes: 0,
+        dishesLimit: Math.random() < 0.5 ? 1 : 2,
+        todayPrayer: 0,
+        prayerLimit: 2,
+        todayKindness: 0,
+        pendingPrayerBonus: false,
+        log: []
+      };
+    }
+
+    function loadState() {
+      try {
+        const gRaw = localStorage.getItem(STORAGE_KEY_GLOBAL);
+        if (gRaw) {
+          const g = JSON.parse(gRaw);
+          state.daughterName = g.daughterName || 'دختر گلم';
+          state.totalPiggyBank = Number(g.totalPiggyBank || 0);
+          state.soundEnabled = g.soundEnabled !== false;
+        }
+        const todayKey = getTodayDateKey();
+        const dRaw = localStorage.getItem(STORAGE_KEY_DAILY_PREFIX + todayKey);
+        if (dRaw) {
+          const d = JSON.parse(dRaw);
+          Object.assign(state, createFreshDailyData(todayKey), d);
+        } else {
+          Object.assign(state, createFreshDailyData(todayKey));
+          saveState();
+        }
+      } catch (e) {
+        console.error('Error loading state:', e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY_GLOBAL, JSON.stringify({
+          daughterName: state.daughterName,
+          totalPiggyBank: state.totalPiggyBank,
+          soundEnabled: state.soundEnabled
+        }));
+        localStorage.setItem(STORAGE_KEY_DAILY_PREFIX + state.dateKey, JSON.stringify({
+          dateKey: state.dateKey,
+          spinsUsed: state.spinsUsed,
+          todayPrize: state.todayPrize,
+          dailyCap: state.dailyCap,
+          todayMath: state.todayMath,
+          todayMultiplicationCount: state.todayMultiplicationCount,
+          multLimit: state.multLimit,
+          todayPullups: state.todayPullups,
+          pullupsLimit: state.pullupsLimit,
+          todayDishes: state.todayDishes,
+          dishesLimit: state.dishesLimit,
+          todayPrayer: state.todayPrayer,
+          prayerLimit: state.prayerLimit,
+          todayKindness: state.todayKindness,
+          pendingPrayerBonus: state.pendingPrayerBonus,
+          log: state.log
+        }));
+      } catch (e) {
+        console.error('Error saving state:', e);
+      }
+    }
+
+    function addLogEntry(icon, text) {
+      state.log.unshift({
+        icon,
+        text,
+        time: getCurrentTimePersian()
+      });
+      saveState();
+    }
+
+    function updateUI() {
+      document.getElementById('headerName').textContent = state.daughterName;
+      document.getElementById('soundIcon').textContent = state.soundEnabled ? '🔊' : '🔇';
+      document.getElementById('soundLabel').textContent = state.soundEnabled ? 'صدا' : 'بی‌صدا';
+
+      const spinsLeft = Math.max(0, MAX_DAILY_SPINS - state.spinsUsed);
+      document.getElementById('statSpinsLeft').textContent = toPersianDigits(spinsLeft);
+      document.getElementById('statTodayPrize').textContent = formatToman(state.todayPrize);
+      document.getElementById('statDailyCap').textContent = formatToman(state.dailyCap);
+      document.getElementById('statPiggyBank').textContent = formatToman(state.totalPiggyBank);
+
+      document.getElementById('statMathCount').textContent = toPersianDigits(state.todayMath);
+      document.getElementById('statPullupsCount').textContent = toPersianDigits(state.todayPullups);
+      document.getElementById('statDishesCount').textContent = toPersianDigits(state.todayDishes);
+      document.getElementById('statPrayerCount').textContent = toPersianDigits(state.todayPrayer);
+
+      const mainBtn = document.getElementById('mainSpinBtn');
+      const centerBtn = document.getElementById('centerSpinBtn');
+      const finishedBanner = document.getElementById('finishedBanner');
+
+      if (spinsLeft <= 0) {
+        mainBtn.disabled = true;
+        centerBtn.disabled = true;
+        finishedBanner.classList.remove('hidden');
+      } else {
+        mainBtn.disabled = isSpinning;
+        centerBtn.disabled = isSpinning;
+        finishedBanner.classList.add('hidden');
+      }
+    }
+
+    function toggleSound() {
+      state.soundEnabled = !state.soundEnabled;
+      saveState();
+      updateUI();
+      if (state.soundEnabled) playPopSound();
+    }
+
+    /*****************************************************************
+     * 5. WHEEL CANVAS & SMART DAILY QUOTA SPIN LOGIC
+     *****************************************************************/
+    const SLICES = [
+      { type: 'math',     label: 'چالش ریاضی',   icon: '🧮', color: '#c4b5fd', textColor: '#4c1d95' },
+      { type: 'cash',     label: 'جایزه نقدی',   icon: '🪙', color: '#fde68a', textColor: '#92400e' },
+      { type: 'pullups',  label: '۳۰ ثانیه بارفیکس', icon: '💪', color: '#fecdd3', textColor: '#9f1239' },
+      { type: 'dishes',   label: 'شستن ۳ ظرف',   icon: '🫧', color: '#bae6fd', textColor: '#075985' },
+      { type: 'math',     label: 'چالش ریاضی',   icon: '🧮', color: '#ddd6fe', textColor: '#5b21b6' },
+      { type: 'prayer',   label: 'ارتباط با خدا', icon: '🕌', color: '#a7f3d0', textColor: '#065f46' },
+      { type: 'cash',     label: 'جایزه نقدی',   icon: '🪙', color: '#fef08a', textColor: '#854d0e' },
+      { type: 'kindness', label: 'بوس مهربونی',  icon: '💖', color: '#fbcfe8', textColor: '#9d174d' }
+    ];
+
+    const wheelCanvas = document.getElementById('wheelCanvas');
+    const wheelCtx = wheelCanvas.getContext('2d');
+    let currentRotation = 0; // radians
+    let isSpinning = false;
+
+    function drawWheel() {
+      const rect = wheelCanvas.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      const size = Math.max(260, Math.floor(rect.width));
+      wheelCanvas.width = size * dpr;
+      wheelCanvas.height = size * dpr;
+      wheelCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const cx = size / 2;
+      const cy = size / 2;
+      const radius = size / 2 - 4;
+      const sliceAngle = (2 * Math.PI) / SLICES.length;
+
+      wheelCtx.clearRect(0, 0, size, size);
+
+      SLICES.forEach((slice, i) => {
+        const startAngle = currentRotation + i * sliceAngle;
+        const endAngle = startAngle + sliceAngle;
+
+        // Draw slice wedge
+        wheelCtx.beginPath();
+        wheelCtx.moveTo(cx, cy);
+        wheelCtx.arc(cx, cy, radius, startAngle, endAngle);
+        wheelCtx.closePath();
+        wheelCtx.fillStyle = slice.color;
+        wheelCtx.fill();
+        wheelCtx.lineWidth = 2.5;
+        wheelCtx.strokeStyle = '#ffffff';
+        wheelCtx.stroke();
+
+        // Draw icon & label
+        wheelCtx.save();
+        wheelCtx.translate(cx, cy);
+        wheelCtx.rotate(startAngle + sliceAngle / 2);
+
+        // Emoji icon near outer rim
+        wheelCtx.font = `${Math.round(size * 0.072)}px Vazirmatn, sans-serif`;
+        wheelCtx.textAlign = 'center';
+        wheelCtx.textBaseline = 'middle';
+        wheelCtx.fillText(slice.icon, radius * 0.77, 0);
+
+        // Label text
+        wheelCtx.fillStyle = slice.textColor;
+        wheelCtx.font = `800 ${Math.round(size * 0.036)}px Vazirmatn, sans-serif`;
+        wheelCtx.fillText(slice.label, radius * 0.48, 0);
+
+        wheelCtx.restore();
+      });
+    }
+
+    /**
+     * Smart target slice selection respecting all daily quotas & hidden prayer bonus
+     */
+    function pickTargetSliceIndex() {
+      // 1. HIDDEN PRAYER BONUS: Force Cash Prize on the very next spin!
+      if (state.pendingPrayerBonus) {
+        const cashIndices = [1, 6];
+        return cashIndices[Math.floor(Math.random() * cashIndices.length)];
+      }
+
+      // 2. Build weighted pool of allowed slices
+      const weights = [];
+      const canWinCash = state.todayPrize < state.dailyCap;
+      const canDoPullups = state.todayPullups < state.pullupsLimit;
+      const canDoDishes = state.todayDishes < state.dishesLimit;
+      const canDoPrayer = state.todayPrayer < 2; // Strictly max 2 times per day
+
+      SLICES.forEach((slice, idx) => {
+        let w = 0;
+        if (slice.type === 'math') {
+          w = 22; // Primary educational challenge
+        } else if (slice.type === 'cash') {
+          w = canWinCash ? 16 : 0;
+        } else if (slice.type === 'pullups') {
+          w = canDoPullups ? 12 : 0;
+        } else if (slice.type === 'dishes') {
+          w = canDoDishes ? 11 : 0;
+        } else if (slice.type === 'prayer') {
+          // Ensure prayer check appears nicely during the session
+          w = canDoPrayer ? (state.spinsUsed >= 3 && state.todayPrayer === 0 ? 22 : 12) : 0;
+        } else if (slice.type === 'kindness') {
+          // Rare kindness deed
+          w = state.todayKindness < 2 ? 4 : 0;
+        }
+        weights.push({ idx, w });
+      });
+
+      const totalWeight = weights.reduce((acc, item) => acc + item.w, 0);
+      if (totalWeight <= 0) {
+        return 0; // Fallback to Math
+      }
+
+      let r = Math.random() * totalWeight;
+      for (const item of weights) {
+        r -= item.w;
+        if (r <= 0) return item.idx;
+      }
+      return 0;
+    }
+
+    function spinWheel() {
+      if (isSpinning) return;
+      if (state.spinsUsed >= MAX_DAILY_SPINS) return;
+
+      isSpinning = true;
+      updateUI();
+      playPopSound();
+
+      const targetIdx = pickTargetSliceIndex();
+      const sliceAngle = (2 * Math.PI) / SLICES.length;
+
+      // Top pointer is at -Math.PI / 2 (or 3*Math.PI/2)
+      // We want (finalRotation + targetIdx*sliceAngle + sliceAngle/2) % 2PI === 3*Math.PI/2
+      const pointerAngle = (3 * Math.PI) / 2;
+      const randomOffset = (Math.random() - 0.5) * (sliceAngle * 0.58);
+      const desiredMod = (pointerAngle - (targetIdx * sliceAngle + sliceAngle / 2) + randomOffset + 4 * Math.PI) % (2 * Math.PI);
+      const currentMod = ((currentRotation % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+      let delta = desiredMod - currentMod;
+      if (delta <= 0) delta += 2 * Math.PI;
+
+      const extraSpins = (5 + Math.floor(Math.random() * 2)) * 2 * Math.PI;
+      const startRot = currentRotation;
+      const totalDelta = extraSpins + delta;
+      const duration = 4100;
+      const startTime = performance.now();
+      let lastTickSlice = -1;
+
+      function animateSpin(now) {
+        const elapsed = now - startTime;
+        const t = Math.min(1, elapsed / duration);
+        // Cubic ease-out
+        const ease = 1 - Math.pow(1 - t, 3);
+        currentRotation = startRot + totalDelta * ease;
+        drawWheel();
+
+        // Tick sound on slice boundary
+        const normalized = (((pointerAngle - currentRotation) % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+        const currentSlice = Math.floor(normalized / sliceAngle);
+        if (currentSlice !== lastTickSlice) {
+          lastTickSlice = currentSlice;
+          playTickSound();
+          const ptr = document.getElementById('wheelPointer');
+          ptr.style.transform = 'translateX(-50%) rotate(-12deg)';
+          setTimeout(() => { ptr.style.transform = 'translateX(-50%) rotate(0deg)'; }, 70);
+        }
+
+        if (t < 1) {
+          requestAnimationFrame(animateSpin);
+        } else {
+          isSpinning = false;
+          state.spinsUsed += 1;
+          saveState();
+          updateUI();
+          triggerSliceOutcome(SLICES[targetIdx].type);
+        }
+      }
+
+      requestAnimationFrame(animateSpin);
+    }
+
+    function triggerSliceOutcome(type) {
+      if (type === 'math') {
+        openMathModal();
+      } else if (type === 'cash') {
+        openCashModal();
+      } else if (type === 'pullups') {
+        openPullupsModal();
+      } else if (type === 'dishes') {
+        openDishesModal();
+      } else if (type === 'prayer') {
+        openPrayerModal();
+      } else if (type === 'kindness') {
+        openKindnessModal();
+      }
+    }
+
+    /*****************************************************************
+     * 6. MATH CHALLENGE (NO SCRATCHPAD + 4TH GRADE CH.2 FRACTIONS)
+     *****************************************************************/
+    let currentMathProblem = null;
+    let selectedCompareOp = null;
+
+    function randInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function renderFractionHTML(num, den) {
+      return `<span class="fraction"><span class="num">${toPersianDigits(num)}</span><span class="den">${toPersianDigits(den)}</span></span>`;
+    }
+
+    function generateMathProblem() {
+      // Decide: Multiplication (strictly capped at 2 or 3 per day) vs 4th Grade Ch.2 Fractions
+      const canDoMult = state.todayMultiplicationCount < state.multLimit;
+      const doMult = canDoMult && (Math.random() < 0.32);
+
+      if (doMult) {
+        const a = randInt(123, 895);
+        const b = Math.random() < 0.65 ? randInt(12, 89) : randInt(112, 345);
+        return {
+          kind: 'mult',
+          a,
+          b,
+          answer: a * b,
+          hint: 'رقم به رقم ضرب کن و حواست به دهگان و صدگان باشه! 💡'
+        };
+      }
+
+      // 4th Grade Iranian Math Chapter 2: Fractions
+      const subTypes = ['compare', 'add', 'sub'];
+      const chosen = subTypes[Math.floor(Math.random() * subTypes.length)];
+
+      if (chosen === 'compare') {
+        const variant = randInt(1, 4);
+        let n1, d1, n2, d2, hint;
+        if (variant === 1) {
+          // Same denominator
+          d1 = d2 = [4, 5, 6, 7, 8, 9, 10][randInt(0, 6)];
+          n1 = randInt(1, d1 - 1);
+          n2 = randInt(1, d1 - 1);
+          hint = 'وقتی مخرج‌ها برابرند، کسری بزرگ‌تره که صورتش بزرگ‌تر باشه! 💡';
+        } else if (variant === 2) {
+          // Same numerator
+          n1 = n2 = randInt(1, 5);
+          const dens = [3, 4, 5, 6, 7, 8, 9, 10].filter(d => d > n1);
+          d1 = dens[randInt(0, dens.length - 1)];
+          d2 = dens[randInt(0, dens.length - 1)];
+          hint = 'وقتی صورت‌ها برابرند، کسری بزرگ‌تره که مخرجش کوچک‌تر باشه! 💡';
+        } else if (variant === 3) {
+          // Related / equivalent denominators
+          const pairs = [
+            [1, 2, 3, 6], [2, 3, 5, 6], [3, 4, 5, 8], [2, 5, 3, 10],
+            [1, 3, 3, 9], [3, 5, 6, 10], [1, 2, 4, 8], [2, 3, 4, 6],
+            [3, 4, 7, 8], [1, 4, 3, 8]
+          ];
+          const p = pairs[randInt(0, pairs.length - 1)];
+          if (Math.random() < 0.5) {
+            [n1, d1, n2, d2] = p;
+          } else {
+            [n2, d2, n1, d1] = p;
+          }
+          hint = 'یادت باشه اول مخرج‌ها رو یکی کنی تا راحت مقایسه بشن! 💡';
+        } else {
+          // Comparison with 1
+          d1 = [3, 4, 5, 6, 7, 8][randInt(0, 5)];
+          n1 = randInt(1, d1 + 2);
+          n2 = 1;
+          d2 = 1; // Represents whole number 1
+          hint = 'عدد ۱ برابر با کسریه که صورت و مخرجش با هم برابرند! 💡';
+        }
+
+        const leftVal = n1 / d1;
+        const rightVal = n2 / d2;
+        const op = Math.abs(leftVal - rightVal) < 1e-9 ? '=' : (leftVal < rightVal ? '<' : '>');
+        return { kind: 'compare', n1, d1, n2, d2, op, hint };
+      }
+
+      if (chosen === 'add') {
+        const sameDen = Math.random() < 0.45;
+        let n1, d1, n2, d2, ansNum, ansDen, hint;
+        if (sameDen) {
+          d1 = d2 = [4, 5, 6, 7, 8, 9, 10][randInt(0, 6)];
+          n1 = randInt(1, d1 - 2);
+          n2 = randInt(1, d1 - n1);
+          ansNum = n1 + n2;
+          ansDen = d1;
+          hint = 'وقتی مخرج‌ها یکی هستن، فقط صورت‌ها رو با هم جمع کن و مخرج رو عوض نکن! 💡';
+        } else {
+          const pairs = [
+            [1, 2, 1, 4], [2, 3, 1, 6], [1, 4, 3, 8], [2, 5, 3, 10],
+            [1, 3, 2, 9], [1, 2, 3, 8], [1, 3, 1, 6], [1, 5, 4, 10]
+          ];
+          const p = pairs[randInt(0, pairs.length - 1)];
+          [n1, d1, n2, d2] = Math.random() < 0.5 ? p : [p[2], p[3], p[0], p[1]];
+          ansDen = Math.max(d1, d2);
+          ansNum = n1 * (ansDen / d1) + n2 * (ansDen / d2);
+          hint = 'یادت باشه اول مخرج‌ها رو یکی کنی، بعد صورت‌ها رو جمع بزنی! 💡';
+        }
+        return { kind: 'add', n1, d1, n2, d2, ansNum, ansDen, hint };
+      }
+
+      // Fraction Subtraction
+      const subVariant = randInt(1, 3);
+      let n1, d1, n2, d2, ansNum, ansDen, isFromOne = false, hint;
+      if (subVariant === 1) {
+        // Same denominator
+        d1 = d2 = [4, 5, 6, 7, 8, 9, 10][randInt(0, 6)];
+        n1 = randInt(3, d1 - 1);
+        n2 = randInt(1, n1 - 1);
+        ansNum = n1 - n2;
+        ansDen = d1;
+        hint = 'مخرج‌ها یکی هستن؛ فقط صورت دوم رو از صورت اول کم کن! 💡';
+      } else if (subVariant === 2) {
+        // Related denominators
+        const pairs = [
+          [3, 4, 1, 8], [5, 6, 1, 3], [7, 10, 2, 5], [1, 2, 1, 6],
+          [3, 4, 1, 2], [7, 8, 1, 4], [5, 6, 1, 2], [7, 9, 1, 3]
+        ];
+        [n1, d1, n2, d2] = pairs[randInt(0, pairs.length - 1)];
+        ansDen = Math.max(d1, d2);
+        ansNum = n1 * (ansDen / d1) - n2 * (ansDen / d2);
+        hint = 'یادت باشه اول مخرج‌ها رو یکی کنی، بعد صورت‌ها رو از هم کم کنی! 💡';
+      } else {
+        // Subtracting from 1
+        isFromOne = true;
+        d2 = [3, 4, 5, 6, 7, 8, 9, 10][randInt(0, 7)];
+        n2 = randInt(1, d2 - 1);
+        n1 = 1;
+        d1 = 1;
+        ansNum = d2 - n2;
+        ansDen = d2;
+        hint = `عدد ۱ رو به صورت کسر ${toPersianDigits(d2)}/${toPersianDigits(d2)} بنویس و بعد کم کن! 💡`;
+      }
+      return { kind: 'sub', n1, d1, n2, d2, ansNum, ansDen, isFromOne, hint };
+    }
+
+    function openMathModal() {
+      currentMathProblem = generateMathProblem();
+      selectedCompareOp = null;
+
+      const badge = document.getElementById('mathBadge');
+      const title = document.getElementById('mathTitle');
+      const qBox = document.getElementById('mathQuestionBox');
+      const aArea = document.getElementById('mathAnswerArea');
+      const fb = document.getElementById('mathFeedback');
+      fb.classList.add('hidden');
+
+      const p = currentMathProblem;
+
+      if (p.kind === 'mult') {
+        badge.textContent = '🧮 چالش ضرب';
+        title.textContent = 'حاصل این ضرب را پیدا کن:';
+        qBox.innerHTML = `
+          <div dir="ltr" class="text-2xl sm:text-3xl font-black text-purple-800 tracking-wider mb-3">
+            ${toPersianDigits(p.a)} × ${toPersianDigits(p.b)} = ?
+          </div>
+          <div dir="ltr" class="inline-flex flex-col items-end font-black text-xl sm:text-2xl text-slate-700 bg-white px-6 py-3 rounded-2xl border border-purple-100 shadow-sm">
+            <div>${toPersianDigits(p.a)}</div>
+            <div class="flex items-center gap-3 border-b-2 border-slate-700 pb-1 w-full justify-between">
+              <span class="text-purple-500">×</span>
+              <span>${toPersianDigits(p.b)}</span>
+            </div>
+          </div>
+        `;
+        aArea.innerHTML = `
+          <label class="block text-xs font-extrabold text-slate-500 mb-1.5 text-center">جواب ضرب را بنویس:</label>
+          <input id="mathMultInput" type="text" inputmode="numeric" placeholder="مثلاً ۹۳۹۶" class="w-full px-4 py-3.5 rounded-2xl border-2 border-purple-200 focus:border-purple-500 outline-none text-center text-2xl font-black text-purple-800" />
+        `;
+      } else if (p.kind === 'compare') {
+        badge.textContent = '🧮 فصل ۲ ریاضی چهارم (مقایسه کسرها)';
+        title.textContent = 'علامت مناسب (< یا = یا >) را انتخاب کن:';
+        const leftHTML = p.d1 === 1 ? `<span class="text-3xl font-black">${toPersianDigits(p.n1)}</span>` : renderFractionHTML(p.n1, p.d1);
+        const rightHTML = p.d2 === 1 ? `<span class="text-3xl font-black">${toPersianDigits(p.n2)}</span>` : renderFractionHTML(p.n2, p.d2);
+
+        qBox.innerHTML = `
+          <div dir="ltr" class="flex items-center justify-center gap-5 text-2xl sm:text-3xl font-black text-purple-900">
+            ${leftHTML}
+            <span id="compareBoxDisplay" class="w-12 h-12 rounded-2xl bg-white border-2 border-dashed border-purple-400 flex items-center justify-center text-purple-600 shadow-inner">?</span>
+            ${rightHTML}
+          </div>
+        `;
+        aArea.innerHTML = `
+          <div dir="ltr" class="grid grid-cols-3 gap-3">
+            <button type="button" onclick="selectCompare('<', this)" class="compare-op-btn py-3.5 rounded-2xl border-2 border-purple-200 bg-purple-50 hover:bg-purple-100 text-2xl font-black text-purple-700 transition active:scale-95">&lt;</button>
+            <button type="button" onclick="selectCompare('=', this)" class="compare-op-btn py-3.5 rounded-2xl border-2 border-purple-200 bg-purple-50 hover:bg-purple-100 text-2xl font-black text-purple-700 transition active:scale-95">=</button>
+            <button type="button" onclick="selectCompare('>', this)" class="compare-op-btn py-3.5 rounded-2xl border-2 border-purple-200 bg-purple-50 hover:bg-purple-100 text-2xl font-black text-purple-700 transition active:scale-95">&gt;</button>
+          </div>
+        `;
+      } else {
+        // Add or Sub fractions
+        const isAdd = p.kind === 'add';
+        badge.textContent = isAdd ? '🧮 فصل ۲ ریاضی چهارم (جمع کسرها)' : '🧮 فصل ۲ ریاضی چهارم (تفریق کسرها)';
+        title.textContent = isAdd ? 'حاصل جمع کسرها را به دست بیار:' : 'حاصل تفریق کسرها را به دست بیار:';
+        const opSign = isAdd ? '+' : '−';
+        const leftHTML = p.isFromOne ? `<span class="text-3xl font-black">${toPersianDigits(1)}</span>` : renderFractionHTML(p.n1, p.d1);
+        const rightHTML = renderFractionHTML(p.n2, p.d2);
+
+        qBox.innerHTML = `
+          <div dir="ltr" class="flex items-center justify-center gap-4 text-2xl sm:text-3xl font-black text-purple-900">
+            ${leftHTML}
+            <span class="text-pink-500">${opSign}</span>
+            ${rightHTML}
+            <span class="text-slate-400">=</span>
+            <span class="text-purple-500">?</span>
+          </div>
+        `;
+        aArea.innerHTML = `
+          <div class="flex flex-col items-center">
+            <span class="text-xs font-extrabold text-slate-500 mb-2">صورت و مخرج کسر جواب را بنویس:</span>
+            <div class="flex flex-col items-center w-32 bg-purple-50/70 p-3 rounded-2xl border border-purple-100">
+              <input id="fracNumInput" type="text" inputmode="numeric" placeholder="صورت" class="w-full py-2 px-2 rounded-xl border-2 border-purple-200 focus:border-purple-500 outline-none text-center text-xl font-black text-purple-800 bg-white" />
+              <div class="w-full h-1 bg-slate-700 rounded-full my-2"></div>
+              <input id="fracDenInput" type="text" inputmode="numeric" placeholder="مخرج" class="w-full py-2 px-2 rounded-xl border-2 border-purple-200 focus:border-purple-500 outline-none text-center text-xl font-black text-purple-800 bg-white" />
+            </div>
+          </div>
+        `;
+      }
+
+      document.getElementById('mathModal').classList.remove('hidden');
+    }
+
+    function selectCompare(op, btnEl) {
+      selectedCompareOp = op;
+      playPopSound();
+      document.querySelectorAll('.compare-op-btn').forEach(b => {
+        b.classList.remove('bg-purple-500', 'text-white', 'border-purple-600');
+        b.classList.add('bg-purple-50', 'text-purple-700', 'border-purple-200');
+      });
+      btnEl.classList.remove('bg-purple-50', 'text-purple-700', 'border-purple-200');
+      btnEl.classList.add('bg-purple-500', 'text-white', 'border-purple-600');
+      const disp = document.getElementById('compareBoxDisplay');
+      if (disp) disp.textContent = op;
+    }
+
+    function checkMathAnswer() {
+      const p = currentMathProblem;
+      const fb = document.getElementById('mathFeedback');
+      let isCorrect = false;
+
+      if (p.kind === 'mult') {
+        const raw = toEnglishDigits(document.getElementById('mathMultInput').value);
+        if (!raw || isNaN(Number(raw))) {
+          showMathFeedback('لطفاً عدد جواب رو بنویس عزیزم! 🌷', false);
+          return;
+        }
+        isCorrect = Number(raw) === p.answer;
+      } else if (p.kind === 'compare') {
+        if (!selectedCompareOp) {
+          showMathFeedback('اول یکی از علامت‌های < یا = یا > رو انتخاب کن! 🌷', false);
+          return;
+        }
+        isCorrect = selectedCompareOp === p.op;
+      } else {
+        const rawNum = toEnglishDigits(document.getElementById('fracNumInput').value);
+        const rawDen = toEnglishDigits(document.getElementById('fracDenInput').value);
+        if (rawNum === '' || rawDen === '' || isNaN(Number(rawNum)) || isNaN(Number(rawDen))) {
+          showMathFeedback('هم صورت و هم مخرج کسر رو بنویس عزیزم! 🌷', false);
+          return;
+        }
+        const uNum = Number(rawNum);
+        const uDen = Number(rawDen);
+        if (uDen <= 0 || uNum < 0) {
+          showMathFeedback('مخرج باید بزرگ‌تر از صفر باشه! 💡', false);
+          return;
+        }
+        // Accept any mathematically equivalent fraction
+        isCorrect = (uNum * p.ansDen === p.ansNum * uDen);
+      }
+
+      if (isCorrect) {
+        playSuccessChime();
+        launchConfetti(60);
+        state.todayMath += 1;
+        if (p.kind === 'mult') {
+          state.todayMultiplicationCount += 1;
+          addLogEntry('🧮', `حل چالش ضرب (${toPersianDigits(p.a)} × ${toPersianDigits(p.b)})`);
+        } else if (p.kind === 'compare') {
+          addLogEntry('🧮', 'حل چالش مقایسه کسرها (ریاضی چهارم)');
+        } else if (p.kind === 'add') {
+          addLogEntry('🧮', 'حل چالش جمع کسرها (ریاضی چهارم)');
+        } else {
+          addLogEntry('🧮', 'حل چالش تفریق کسرها (ریاضی چهارم)');
+        }
+        saveState();
+        updateUI();
+        document.getElementById('mathModal').classList.add('hidden');
+        showToast('آفرین نابغه ریاضی! جوابت کاملاً درست بود 🌟🧮', 'success');
+      } else {
+        playWrongSound();
+        showMathFeedback(`اشکال نداره قهرمان، دوباره تلاش کن! ${p.hint}`, false);
+      }
+    }
+
+    function showMathFeedback(msg, ok) {
+      const fb = document.getElementById('mathFeedback');
+      fb.textContent = msg;
+      fb.className = 'mb-4 p-3 rounded-2xl text-sm font-bold text-center ' + (ok ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-amber-50 text-amber-800 border border-amber-200');
+      fb.classList.remove('hidden');
+    }
+
+    /*****************************************************************
+     * 7. PRAYER CHECK MODAL (HIDDEN TIMING BONUS LOGIC)
+     *****************************************************************/
+    let prayerOpenedAt = 0;
+    let wentToPrayNow = false;
+
+    function openPrayerModal() {
+      prayerOpenedAt = Date.now();
+      wentToPrayNow = false;
+      document.getElementById('prayerPromptText').textContent = 'آیا آخرین نمازت رو خوندی؟';
+      document.getElementById('prayerInitialBtns').classList.remove('hidden');
+      document.getElementById('prayerAfterGoBtn').classList.add('hidden');
+      document.getElementById('prayerModal').classList.remove('hidden');
+    }
+
+    function handlePrayerYes() {
+      const elapsedMs = Date.now() - prayerOpenedAt;
+      // SECRET RULE: Only if answered immediately (<= 90 seconds) without clicking "الان میرم بخونم"
+      if (!wentToPrayNow && elapsedMs <= 90000) {
+        state.pendingPrayerBonus = true;
+      }
+      finishPrayerModal();
+    }
+
+    function handlePrayerGoNow() {
+      wentToPrayNow = true;
+      playPopSound();
+      document.getElementById('prayerPromptText').textContent = 'آفرین دختر گلم! برو با آرامش بخون و بعد برگرد تیک بزن 🌷';
+      document.getElementById('prayerInitialBtns').classList.add('hidden');
+      document.getElementById('prayerAfterGoBtn').classList.remove('hidden');
+    }
+
+    function handlePrayerFinishedNow() {
+      // Do NOT set pendingPrayerBonus
+      finishPrayerModal();
+    }
+
+    function finishPrayerModal() {
+      playSuccessChime();
+      state.todayPrayer += 1;
+      addLogEntry('🕌', 'ارتباط با خدا (تایید خواندن آخرین نماز)');
+      saveState();
+      updateUI();
+      document.getElementById('prayerModal').classList.add('hidden');
+      // Identical warm generic praise in all cases so the hidden rule stays completely secret
+      showToast('قبول باشه دختر مهربون و باایمان! 🌷', 'success');
+    }
+
+    /*****************************************************************
+     * 8. WASHING 3 DISHES WITH LOVE
+     *****************************************************************/
+    let dishesState = [false, false, false];
+
+    function openDishesModal() {
+      dishesState = [false, false, false];
+      for (let i = 0; i < 3; i++) {
+        const btn = document.getElementById(`dishBtn${i}`);
+        const chk = document.getElementById(`dishCheck${i}`);
+        btn.classList.remove('bg-emerald-50', 'border-emerald-400', 'dish-checked');
+        btn.classList.add('bg-sky-50/70', 'border-sky-200');
+        chk.textContent = '⬜';
+      }
+      document.getElementById('dishesCompleteBtn').disabled = true;
+      document.getElementById('dishesModal').classList.remove('hidden');
+    }
+
+    function toggleDish(idx) {
+      dishesState[idx] = !dishesState[idx];
+      const btn = document.getElementById(`dishBtn${idx}`);
+      const chk = document.getElementById(`dishCheck${idx}`);
+      if (dishesState[idx]) {
+        playPopSound();
+        btn.classList.remove('bg-sky-50/70', 'border-sky-200');
+        btn.classList.add('bg-emerald-50', 'border-emerald-400', 'dish-checked');
+        chk.textContent = '✅✨';
+      } else {
+        btn.classList.remove('bg-emerald-50', 'border-emerald-400', 'dish-checked');
+        btn.classList.add('bg-sky-50/70', 'border-sky-200');
+        chk.textContent = '⬜';
+      }
+      document.getElementById('dishesCompleteBtn').disabled = !dishesState.every(Boolean);
+    }
+
+    function completeDishes() {
+      playSuccessChime();
+      launchConfetti(60);
+      state.todayDishes += 1;
+      addLogEntry('🫧', 'شستن ۳ عدد ظرف با محبت');
+      saveState();
+      updateUI();
+      document.getElementById('dishesModal').classList.add('hidden');
+      showToast('آفرین دختر مهربون! مامان کلی خوشحال شد 🫧💕', 'success');
+    }
+
+    /*****************************************************************
+     * 9. PULL-UPS (30 SECOND TIMER)
+     *****************************************************************/
+    let pullupInterval = null;
+    let pullupSeconds = 30;
+    const CIRCUMFERENCE = 2 * Math.PI * 52;
+
+    function openPullupsModal() {
+      clearInterval(pullupInterval);
+      pullupSeconds = 30;
+      document.getElementById('pullupTimerText').textContent = toPersianDigits(30);
+      document.getElementById('pullupProgressCircle').style.strokeDashoffset = '0';
+      document.getElementById('btnStartPullupTimer').classList.remove('hidden');
+      document.getElementById('btnStartPullupTimer').disabled = false;
+      const confirmBtn = document.getElementById('btnConfirmPullupTimer');
+      confirmBtn.classList.add('hidden');
+      confirmBtn.disabled = true;
+      document.getElementById('pullupsModal').classList.remove('hidden');
+    }
+
+    function startPullupTimer() {
+      playPopSound();
+      document.getElementById('btnStartPullupTimer').classList.add('hidden');
+      const confirmBtn = document.getElementById('btnConfirmPullupTimer');
+      confirmBtn.classList.remove('hidden');
+      confirmBtn.disabled = true;
+
+      pullupInterval = setInterval(() => {
+        pullupSeconds -= 1;
+        document.getElementById('pullupTimerText').textContent = toPersianDigits(Math.max(0, pullupSeconds));
+        const progress = (30 - pullupSeconds) / 30;
+        document.getElementById('pullupProgressCircle').style.strokeDashoffset = String(CIRCUMFERENCE * progress);
+        if (pullupSeconds > 0 && pullupSeconds <= 5) playTickSound();
+
+        if (pullupSeconds <= 0) {
+          clearInterval(pullupInterval);
+          playSuccessChime();
+          confirmBtn.disabled = false;
+        }
+      }, 1000);
+    }
+
+    function completePullups(withTimer) {
+      clearInterval(pullupInterval);
+      playSuccessChime();
+      launchConfetti(55);
+      state.todayPullups += 1;
+      addLogEntry('💪', withTimer ? 'انجام ۳۰ ثانیه بارفیکس با تایمر' : 'انجام بارفیکس قهرمانی');
+      saveState();
+      updateUI();
+      document.getElementById('pullupsModal').classList.add('hidden');
+      showToast('ایول قهرمان ورزشکار! خیلی قوی هستی 💪🌟', 'success');
+    }
+
+    /*****************************************************************
+     * 10. RARE KINDNESS MODAL
+     *****************************************************************/
+    const KINDNESS_DEEDS = [
+      'برو یه بوس محکم و مهربون به مامان بده و بگو خیلی دوستش داری 💕',
+      'برو بابا رو محکم بغل کن و ازش تشکر کن 💛',
+      'یه لیوان آب خنک با لبخند برای مامان یا بابا بیار 🥤💖',
+      'سه تا جمله قشنگ و محبت‌آمیز به مامان بگو 🌷✨'
+    ];
+
+    function openKindnessModal() {
+      const deed = KINDNESS_DEEDS[Math.floor(Math.random() * KINDNESS_DEEDS.length)];
+      document.getElementById('kindnessDeedText').textContent = deed;
+      document.getElementById('kindnessModal').classList.remove('hidden');
+    }
+
+    function completeKindness() {
+      playSuccessChime();
+      launchConfetti(65);
+      state.todayKindness += 1;
+      addLogEntry('💖', 'انجام چالش مهربونی (بوس مهربونی)');
+      saveState();
+      updateUI();
+      document.getElementById('kindnessModal').classList.add('hidden');
+      showToast('قلبت پر از مهربونیه دختر قشنگم 💖✨', 'pink');
+    }
+
+    /*****************************************************************
+     * 11. CASH PRIZE MODAL (HANDLES NORMAL & HIDDEN PRAYER BONUS)
+     *****************************************************************/
+    function openCashModal() {
+      let amount = 10000;
+      const specialMsgEl = document.getElementById('cashSpecialMsg');
+
+      if (state.pendingPrayerBonus) {
+        // HIDDEN PRAYER BONUS ACTIVATED!
+        amount = 10000;
+        state.dailyCap += 10000;
+        state.todayPrize += amount;
+        state.totalPiggyBank += amount;
+        state.pendingPrayerBonus = false;
+        specialMsgEl.classList.remove('hidden');
+        addLogEntry('🪙', `جایزه ویژه ${formatToman(amount)} تومانی (+افزایش سقف روزانه)`);
+      } else {
+        specialMsgEl.classList.add('hidden');
+        const remainingCap = Math.max(0, state.dailyCap - state.todayPrize);
+        const possible = [10000, 15000, 20000, 25000, 30000].filter(v => v <= remainingCap);
+        amount = possible.length > 0 ? possible[Math.floor(Math.random() * possible.length)] : Math.min(10000, remainingCap);
+        state.todayPrize += amount;
+        state.totalPiggyBank += amount;
+        addLogEntry('🪙', `برنده شدن جایزه نقدی ${formatToman(amount)} تومان`);
+      }
+
+      saveState();
+      updateUI();
+
+      document.getElementById('cashWonAmount').textContent = formatToman(amount);
+      document.getElementById('cashModal').classList.remove('hidden');
+      playSuccessChime();
+      launchConfetti(100);
+    }
+
+    function closeCashModal() {
+      document.getElementById('cashModal').classList.add('hidden');
+    }
+
+    /*****************************************************************
+     * 12. TODAY'S LOG MODAL
+     *****************************************************************/
+    function openLogModal() {
+      const container = document.getElementById('logListContainer');
+      if (!state.log || state.log.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-8 text-slate-400 font-bold text-sm">
+            هنوز امروز گردونه رو نچرخوندی! بزن بریم شروع کنیم ✨
+          </div>
+        `;
+      } else {
+        container.innerHTML = state.log.map(item => `
+          <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-purple-50/70 border border-purple-100">
+            <div class="flex items-center gap-2.5">
+              <span class="text-xl">${item.icon}</span>
+              <span class="text-xs sm:text-sm font-bold text-slate-700">${item.text}</span>
+            </div>
+            <span class="text-[11px] font-bold text-slate-400 shrink-0">${item.time}</span>
+          </div>
+        `).join('');
+      }
+      document.getElementById('logModal').classList.remove('hidden');
+    }
+
+    function closeLogModal() {
+      document.getElementById('logModal').classList.add('hidden');
+    }
+
+    /*****************************************************************
+     * 13. PARENT PANEL MODAL (PIN: 1234)
+     *****************************************************************/
+    function openParentModal() {
+      document.getElementById('parentPinInput').value = '';
+      document.getElementById('parentPinError').classList.add('hidden');
+      document.getElementById('parentPinGate').classList.remove('hidden');
+      document.getElementById('parentControls').classList.add('hidden');
+      cancelParentConfirms();
+      document.getElementById('parentModal').classList.remove('hidden');
+    }
+
+    function closeParentModal() {
+      document.getElementById('parentModal').classList.add('hidden');
+    }
+
+    function verifyParentPin() {
+      const entered = toEnglishDigits(document.getElementById('parentPinInput').value);
+      if (entered === '1234') {
+        playPopSound();
+        document.getElementById('parentPinGate').classList.add('hidden');
+        document.getElementById('parentControls').classList.remove('hidden');
+        refreshParentStats();
+      } else {
+        playWrongSound();
+        document.getElementById('parentPinError').classList.remove('hidden');
+      }
+    }
+
+    function refreshParentStats() {
+      document.getElementById('parentNameInput').value = state.daughterName;
+      document.getElementById('parentStatCap').textContent = `${formatToman(state.dailyCap)} تومان`;
+      document.getElementById('parentStatPullups').textContent = `${toPersianDigits(state.todayPullups)} از ${toPersianDigits(state.pullupsLimit)}`;
+      document.getElementById('parentStatMult').textContent = `${toPersianDigits(state.todayMultiplicationCount)} از ${toPersianDigits(state.multLimit)}`;
+      document.getElementById('parentStatPrayer').textContent = `${toPersianDigits(state.todayPrayer)} از ۲`;
+      document.getElementById('parentPiggyDisplay').textContent = `${formatToman(state.totalPiggyBank)} تومان`;
+    }
+
+    function saveDaughterName() {
+      const val = document.getElementById('parentNameInput').value.trim();
+      if (!val) return;
+      state.daughterName = val;
+      saveState();
+      updateUI();
+      showToast('نام با موفقیت ذخیره شد ✅', 'success');
+    }
+
+    function cancelParentConfirms() {
+      document.getElementById('settleConfirmBox').classList.add('hidden');
+      document.getElementById('resetConfirmBox').classList.add('hidden');
+    }
+
+    function confirmSettlePiggy() {
+      cancelParentConfirms();
+      document.getElementById('settleConfirmBox').classList.remove('hidden');
+    }
+
+    function executeSettlePiggy() {
+      state.totalPiggyBank = 0;
+      saveState();
+      updateUI();
+      refreshParentStats();
+      cancelParentConfirms();
+      showToast('قلک کل تسویه و صفر شد 💸', 'success');
+    }
+
+    function confirmResetToday() {
+      cancelParentConfirms();
+      document.getElementById('resetConfirmBox').classList.remove('hidden');
+    }
+
+    function executeResetToday() {
+      const todayKey = getTodayDateKey();
+      Object.assign(state, createFreshDailyData(todayKey));
+      saveState();
+      updateUI();
+      refreshParentStats();
+      cancelParentConfirms();
+      showToast('۱۵ چرخش و آمار امروز ریست شد 🔄', 'success');
+    }
+
+    /*****************************************************************
+     * 14. INITIALIZATION
+     *****************************************************************/
+    window.addEventListener('resize', () => {
+      drawWheel();
+      resizeConfetti();
+    });
+
+    window.onload = function () {
+      loadState();
+      updateUI();
+      drawWheel();
+      resizeConfetti();
+    };
+  </script>
+</body>
+</html>
